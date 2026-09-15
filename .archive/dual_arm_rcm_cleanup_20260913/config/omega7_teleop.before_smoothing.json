@@ -1,0 +1,19 @@
+{
+  "device_index": 0,
+  "expected_serial": 11255,
+  "gravity_compensation": true,
+  "position_scale": 0.2,
+  "orientation_scale": 0.5,
+  "axis_alignment": [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
+  "axis_alignment_source": "existing omega_teleoperation configuration; verify hand/display directions during clutch-controlled use",
+  "clutch_source": "gripper",
+  "engage_travel_m": 0.004,
+  "release_travel_m": 0.002,
+  "max_target_translation_m": 0.02,
+  "max_target_rotation_deg": 45,
+  "translation_step_m": 0.00015,
+  "rotation_step_deg": 0.25,
+  "sample_rate_hz": 1000,
+  "input_timeout_s": 0.05,
+  "consumer_timeout_s": 0.5
+}

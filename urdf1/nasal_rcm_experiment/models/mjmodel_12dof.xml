@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="nasal_robot_12dof_tendon">
+  <compiler angle="radian" meshdir="../../meshes" />
+  <asset>
+    <!-- <mesh name="base_link" file="base_link.STL" />
+    <mesh name="uR1_Link" file="UR1_Link.STL" />
+    <mesh name="uR2_Link" file="UR2_Link.STL" />
+    <mesh name="uR3_Link" file="UR3_Link.STL" />
+    <mesh name="uR4_Link" file="UR4_Link.STL" />
+    <mesh name="uR5_Link" file="UR5_Link.STL" />
+    <mesh name="uR6_Link" file="UR6_Link.STL" /> -->
+    <mesh name="line_Link" file="line_Link.STL" />
+    <mesh name="xz_Link" file="xz_Link.STL" />
+    <mesh name="sg1_Link" file="sg1_Link.STL" />
+    <mesh name="sg2_Link" file="sg2_Link.STL" />
+    <mesh name="sg3_Link" file="sg3_Link.STL" />
+    <mesh name="sg4_Link" file="sg4_Link.STL" />
+    <mesh name="sg5_Link" file="sg5_Link.STL" />
+    <mesh name="sg6_Link" file="sg6_Link.STL" />
+    <mesh name="fix_Link" file="fix_Link.STL" />
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="512" />
+    <texture name="texplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" width="512" height="512" mark="cross" markrgb=".8 .8 .8" />
+    <material name="matplane" reflectance="0.3" texture="texplane" texrepeat="1 1" texuniform="true" />
+  </asset>
+  <default>
+    <joint damping="5" armature="0.1" actuatorfrcrange="-500 500" />
+  </default>
+  <worldbody>
+    <light directional="true" diffuse="0 0 0" specular="0.1 0.1 0.1" pos="0 0 5.0" dir="0 0 -1" castshadow="false" />
+    <light directional="true" diffuse=".6 .6 .6" specular="0.2 0.2 0.2" pos="0 0 4" dir="0 0 -1" />
+    <geom name="floor" pos="0 0 -0.775" size="15 15 1" type="plane" material="matplane" margin="0.001" condim="3" friction="1 0.005 0.0001" />
+    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="base_link" />
+    <geom type="mesh" rgba="1 1 1 1" mesh="base_link" />
+    <body name="uR1_Link" pos="0 0 0.1300" quat="0 0 0 1">
+      <inertial pos="0 0 0.0778" quat="0.5 0.5 -0.5 0.5" mass="0.124407" diaginertia="0.000223933 0.000113221 0.000113221" />
+      <joint name="uR1" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" damping="200" armature="1" />
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.686275 0.941176 1 1" mesh="uR1_Link" />
+      <geom type="mesh" rgba="0.686275 0.941176 1 1" mesh="uR1_Link" />
+      <body name="uR2_Link" pos="0 0.1993 0" quat="0.499998 0.5 -0.5 0.500002">
+        <inertial pos="0.204 -2.87375e-09 0.0780177" quat="0 0.707107 0 0.707107" mass="1.1375" diaginertia="0.0124527 0.0122313 0.0015906" />
+        <joint name="uR2" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" damping="200" armature="1" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.686275 0.941176 1 1" mesh="uR2_Link" />
+        <geom type="mesh" rgba="0.686275 0.941176 1 1" mesh="uR2_Link" />
+        <body name="uR3_Link" pos="0.408 0 0" quat="0 1 0 0">
+          <inertial pos="0.195392 2.46393e-08 0.0573172" quat="0.511489 0.488282 0.489138 0.510591" mass="2.35063" diaginertia="0.0226914 0.0226836 0.00193715" />
+          <joint name="uR3" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" damping="200" armature="1" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="uR3_Link" />
+          <geom type="mesh" rgba="1 1 1 1" mesh="uR3_Link" />
+          <body name="uR4_Link" pos="0.376 0 -0.0422003" quat="0 0.707107 0.707107 0">
+            <inertial pos="3.00805e-07 0.000265637 -0.00278948" quat="0.524685 0.851278 -0.00472467 0.00291205" mass="0.579817" diaginertia="0.000547128 0.000546505 0.000431472" />
+            <joint name="uR4" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" damping="200" armature="1" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.686275 0.941176 1 1" mesh="uR4_Link" />
+            <geom type="mesh" rgba="0.686275 0.941176 1 1" mesh="uR4_Link" />
+            <body name="uR5_Link" pos="0 0.1025 0" quat="0.707107 -0.707107 0 0">
+              <inertial pos="-3.00795e-07 -0.000265637 -0.00278948" quat="0.851278 0.524685 0.00291207 -0.0047247" mass="0.579817" diaginertia="0.000547128 0.000546505 0.000431472" />
+              <joint name="uR5" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" damping="200" armature="1" />
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.686275 0.941176 1 1" mesh="uR5_Link" />
+              <geom type="mesh" rgba="0.686275 0.941176 1 1" mesh="uR5_Link" />
+              <body name="uR6_Link" pos="0 -0.094 0" quat="0.707107 0.707107 0 0">
+                <inertial pos="0.000863618 0.0661675 0.0204018" quat="0.697039 0.717031 0.0013356 -0.00106778" mass="0.705696" diaginertia="0.00741995 0.00736868 0.000357726" />
+                <joint name="uR6" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" damping="200" armature="1" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="uR6_Link" />
+                <geom type="mesh" rgba="1 1 1 1" mesh="uR6_Link" />
+                <body name="line_Link" pos="0.0005 0.14211 0.05" quat="0.707105 -0.707108 0 0">
+                  <inertial pos="-5.42192e-08 -0.0387041 -0.147837" quat="0.705968 -0.0400647 0.040065 0.705974" mass="0.323227" diaginertia="0.000861377 0.0007689 0.000437153" />
+                  <joint name="line" pos="0 0 0" axis="0 0 1" type="slide" range="0 0.15" damping="200" armature="1" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 1 0 0.1" mesh="line_Link" />
+                  <geom type="mesh" rgba="1 1 1 1" mesh="line_Link" />
+                  <!-- ⭐ xz_Link：工具杆 -->
+                  <body name="xz_Link" pos="0 -0.085159 0.0023">
+                    <inertial pos="-3.76054e-10 -4.81009e-09 0.194511" mass="0.000928545" diaginertia="1.09246e-05 1.09245e-05 3.33689e-09" />
+                    <joint name="xz" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" actuatorfrcrange="-5 5" damping="1" armature="0.1" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="xz_Link" />
+                    <geom type="mesh" rgba="1 1 1 1" mesh="xz_Link" />
+                    <!-- ⭐ RCM约束点（跟随工具杆运动） -->
+                    <site name="rcm_site" pos="0 0 0.1915" size="0.006" rgba="1 0 0 0.9" type="sphere" />
+                    <site name="cyl_top" pos="0 0 0.37" size="0.001" rgba="1 0 0 0.9" type="sphere" />
+                    <site name="cyl_bottom" pos="0 0 0.32" size="0.001" rgba="0 1 0 0.9" type="sphere" />
+                    <body name="sg1_Link" pos="0 0 0.383" quat="0.499998 0.5 -0.5 0.500002">
+                      <inertial pos="0.00114024 -2.91113e-08 2.26251e-08" quat="0.707107 0.707107 0 0" mass="1.14926e-05" diaginertia="2.79334e-11 1.76978e-11 1.56625e-11" />
+                      <joint name="sg1" pos="0 0 0" axis="0 0 -1" range="-0.523 0.523" damping="200" armature="1" />
+                      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="sg1_Link" />
+                      <geom type="mesh" rgba="1 1 1 1" mesh="sg1_Link" />
+                      <body name="sg2_Link" pos="0.0021 0 0" quat="0.707105 0.707108 0 0">
+                        <inertial pos="0.00114024 2.91113e-08 -2.26251e-08" quat="0.707107 0.707107 0 0" mass="1.14926e-05" diaginertia="2.79334e-11 1.76978e-11 1.56625e-11" />
+                        <joint name="sg2" pos="0 0 0" axis="0 0 -1" range="-0.523 0.523" damping="200" armature="1" />
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="sg2_Link" />
+                        <geom type="mesh" rgba="1 1 1 1" mesh="sg2_Link" />
+                        <body name="sg3_Link" pos="0.0021 0 0" quat="0.707107 -0.707107 0 0">
+                          <inertial pos="0.00114024 -2.91113e-08 2.26251e-08" quat="0.707107 0.707107 0 0" mass="1.14926e-05" diaginertia="2.79334e-11 1.76978e-11 1.56625e-11" />
+                          <joint name="sg3" pos="0 0 0" axis="0 0 -1" range="-0.523 0.523" damping="200" armature="1" />
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="sg3_Link" />
+                          <geom type="mesh" rgba="1 1 1 1" mesh="sg3_Link" />
+                          <body name="sg4_Link" pos="0.0021 0 0" quat="0.707107 0.707107 0 0">
+                            <inertial pos="0.00114024 2.91113e-08 -2.26251e-08" quat="0.707107 0.707107 0 0" mass="1.14926e-05" diaginertia="2.79334e-11 1.76978e-11 1.56625e-11" />
+                            <joint name="sg4" pos="0 0 0" axis="0 0 -1" range="-0.523 0.523" damping="200" armature="1" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="sg4_Link" />
+                            <geom type="mesh" rgba="1 1 1 1" mesh="sg4_Link" />
+                            <body name="sg5_Link" pos="0.0021 0 0" quat="0.707107 -0.707107 0 0">
+                              <inertial pos="0.00114024 -2.91113e-08 2.26251e-08" quat="0.707107 0.707107 0 0" mass="1.14926e-05" diaginertia="2.79334e-11 1.76978e-11 1.56625e-11" />
+                              <joint name="sg5" pos="0 0 0" axis="0 0 -1" range="-0.523 0.523" damping="200" armature="1" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="sg5_Link" />
+                              <geom type="mesh" rgba="1 1 1 1" mesh="sg5_Link" />
+                              <body name="sg6_Link" pos="0.0021 0 0" quat="0.707105 0.707108 0 0">
+                                <inertial pos="0.00230798 -4.26145e-11 -1.39042e-09" quat="0.5 0.5 0.5 0.5" mass="1.83564e-05" diaginertia="2.79334e-11 1.76978e-11 1.56625e-11" />
+                                <joint name="sg6" pos="0 0 0" axis="0 0 -1" range="-0.5 0.523" damping="200" armature="1" />
+                                <!-- <geom name="ee_axis_x" type="box" size="0.025 0.002 0.002" rgba="1 0 0 1" pos="0.025 0 0" />
+                                <geom name="ee_axis_y" type="box" size="0.002 0.025 0.002" rgba="0 1 0 1" pos="0 0.025 0" />
+                                <geom name="ee_axis_z" type="box" size="0.002 0.002 0.025" rgba="0 0 1 1" pos="0 0 0.025" /> -->
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="sg6_Link" />
+                                <geom type="mesh" rgba="1 1 1 1" mesh="sg6_Link" />
+                                <geom pos="0.004 0 0" quat="0.7 0 0.7 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="fix_Link" />
+                                <geom pos="0.004 0 0" quat="0.7 0 0.7 0" type="mesh" rgba="1 1 1 1" mesh="fix_Link" />
+                                <!-- 末端执行器位点 -->
+                                <!-- <site name="ee_site" pos="0.004 0 0" quat="0.7 0 0.7 0"
+        size="0.005" rgba="0 0 1 0.7" type="sphere" /> -->
+                                <site name="ee_site" pos="0.010 0 0" size="0.0008" type="sphere" rgba="1 0.85 0 0.95" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <!--  xz_Link 闭合 -->
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="move" mocap="true" pos="1 1 1">
+      <geom type="sphere" size="0.0001" rgba="1 0 0 0.9" />
+      <geom type="box" size="0.0025 0.0025 0.025" pos="0 0 -0.025" rgba="0 0 1 1" />
+      <geom type="box" size="0.0025 0.025 0.0025" pos="0 0.025 0" rgba="0 1 0 1" />
+      <geom type="box" size="0.025 0.0025 0.0025" pos="0.025 0 0" rgba="1 0 0 1" />
+    </body>
+    <!-- RCM 可视化标记点 -->
+    <body name="rcm_marker" mocap="true" pos="0 0 0">
+      <geom type="sphere" size="0.006" rgba="1 1 1 0.5" contype="0" conaffinity="0" />
+    </body>
+    <!--  固定的可视化圆柱体（独立于机器人） -->
+    <!-- <body name="nasal_constraint_visual" pos="0 0 0">
+  <geom name="constraint_cylinder"
+        type="capsule"
+        fromto="1.425432 -0.098967 0.461901 1.377025 -0.100488 0.474330"
+        size="0.012"
+        rgba="0.3 0.6 1.0 0.3"
+        contype="0"
+        conaffinity="0"
+        group="1"/>
+</body> -->
+  </worldbody>
+  <tendon>
+    <fixed name="tendon_sg13">
+      <joint joint="sg1" coef="0.5" />
+      <joint joint="sg3" coef="0.5" />
+    </fixed>
+    <fixed name="tendon_sg24">
+      <joint joint="sg2" coef="0.5" />
+      <joint joint="sg4" coef="0.5" />
+    </fixed>
+  </tendon>
+  <actuator>
+    <position name="u1" ctrllimited="true" ctrlrange="-3.14159 3.14159" joint="uR1" kp="1000" />
+    <position name="u2" ctrllimited="true" ctrlrange="-3.14159 3.14159" joint="uR2" kp="1000" />
+    <position name="u3" ctrllimited="true" ctrlrange="-3.14159 3.14159" joint="uR3" kp="2000" />
+    <position name="u4" ctrllimited="true" ctrlrange="-3.14159 3.14159" joint="uR4" kp="2000" />
+    <position name="u5" ctrllimited="true" ctrlrange="-3.14159 3.14159" joint="uR5" kp="2000" />
+    <position name="u6" ctrllimited="true" ctrlrange="-3.14159 3.14159" joint="uR6" kp="2000" />
+    <position name="line" ctrllimited="true" ctrlrange="0 0.15" joint="line" kp="2000" />
+    <position name="xz" ctrllimited="true" ctrlrange="-3.14159 3.14159" joint="xz" kp="4000" />
+    <position name="sg5" ctrllimited="true" ctrlrange="-0.8 0.8" joint="sg5" kp="2000" />
+    <position name="sg6" ctrllimited="true" ctrlrange="-0.523 0.523" joint="sg6" kp="2000" />
+    <position name="sg13_tendon" tendon="tendon_sg13" kp="2000" ctrllimited="true" ctrlrange="-0.523 0.523" />
+    <position name="sg24_tendon" tendon="tendon_sg24" kp="2000" ctrllimited="true" ctrlrange="-0.523 0.523" />
+  </actuator>
+  <equality>
+    <joint name="couple_sg1_sg3" joint1="sg3" joint2="sg1" polycoef="0 1 0 0 0" solref="0.002 1" />
+    <joint name="couple_sg2_sg4" joint1="sg4" joint2="sg2" polycoef="0 1 0 0 0" solref="0.002 1" />
+  </equality>
+</mujoco>

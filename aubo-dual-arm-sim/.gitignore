@@ -1,0 +1,10 @@
+# 文件作用：排除Python缓存、本地环境、日志和编辑器临时文件，避免上传到GitHub。
+__pycache__/
+*.py[cod]
+*.log
+.env
+.venv/
+.conda-env/
+.idea/
+.vscode/
+.pytest_cache/

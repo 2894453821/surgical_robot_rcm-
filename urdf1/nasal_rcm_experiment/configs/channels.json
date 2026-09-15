@@ -1,0 +1,30 @@
+{
+  "frame": {
+    "origin_world_m": [0.0, 0.0, 0.0],
+    "rotation_world_from_channel": [
+      [1.0, 0.0, 0.0],
+      [0.0, 1.0, 0.0],
+      [0.0, 0.0, 1.0]
+    ]
+  },
+  "tool_radius_m": 0.002,
+  "safety_distance_m": 0.0001,
+  "strict_rcm": {
+    "name": "C1",
+    "description": "严格RCM约束",
+    "pivot_local_m": [0.0, 0.0, 0.0]
+  },
+  "levels": {
+    "C4": {
+      "description": "前窄后宽圆台与蝶窦等效工作区",
+      "entrance_radius_m": 0.008,
+      "deep_radius_m": 0.013,
+      "length_m": 0.040,
+      "workspace": {
+        "shape": "ellipsoid",
+        "center_local_m": [0.0, 0.0, 0.048],
+        "semi_axes_m": [0.013, 0.011, 0.011]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+active_dof_count,active_mask,active_names,reachable_directions,direction_samples,orientation_coverage,maximum_position_error_mm
+3,000001001010,uR6|sg1_sg3|sg5,2,5,0.4,1.8073352533248288
+4,000001101010,uR6|line|sg1_sg3|sg5,3,5,0.6,0.4865441579171422
+5,000001101011,uR6|line|sg1_sg3|sg5|sg6,4,5,0.8,1.04693777619811
+6,000001101111,uR6|line|sg1_sg3|sg2_sg4|sg5|sg6,5,5,1.0,0.4998645332767003
+7,000001111111,uR6|line|xz|sg1_sg3|sg2_sg4|sg5|sg6,5,5,1.0,0.3828818321535779
+8,000101111111,uR4|uR6|line|xz|sg1_sg3|sg2_sg4|sg5|sg6,5,5,1.0,0.37268785462306503
+9,010101111111,uR2|uR4|uR6|line|xz|sg1_sg3|sg2_sg4|sg5|sg6,5,5,1.0,0.37268785462306503
+10,110101111111,uR1|uR2|uR4|uR6|line|xz|sg1_sg3|sg2_sg4|sg5|sg6,5,5,1.0,0.3727205964337544
+11,110111111111,uR1|uR2|uR4|uR5|uR6|line|xz|sg1_sg3|sg2_sg4|sg5|sg6,5,5,1.0,0.3727205964337544
+12,111111111111,uR1|uR2|uR3|uR4|uR5|uR6|line|xz|sg1_sg3|sg2_sg4|sg5|sg6,5,5,1.0,0.3727205964337544

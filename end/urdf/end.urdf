@@ -1,0 +1,1086 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="end">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0901436217386645 0.0615879442889435 0.24070000263576"
+        rpy="0 0 0" />
+      <mass
+        value="0.000835795975116077" />
+      <inertia
+        ixx="8.53660976263111E-06"
+        ixy="-1.33593461705231E-14"
+        ixz="9.6469876798397E-15"
+        iyy="3.02558856676467E-09"
+        iyz="-9.97021772962884E-14"
+        izz="8.5366108683192E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.564705882352941 0.564705882352941 0.564705882352941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Empty_Link1">
+    <inertial>
+      <origin
+        xyz="4.25124593861348E-09 -0.16517877229699 2.35387487279581E-10"
+        rpy="0 0 0" />
+      <mass
+        value="0.000858485984205971" />
+      <inertia
+        ixx="8.53665577377551E-06"
+        ixy="-5.06004776652066E-14"
+        ixz="3.9685708570021E-13"
+        iyy="3.08205214100381E-09"
+        iyz="-8.56516285843561E-14"
+        izz="8.53665348283046E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="1"
+    type="revolute">
+    <origin
+      xyz="-0.090144 -0.2407 0.23143"
+      rpy="1.5708 0 -0.3927" />
+    <parent
+      link="base_link" />
+    <child
+      link="Empty_Link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link2">
+    <inertial>
+      <origin
+        xyz="2.49776533345347E-08 0.00734302125348266 -2.06547192960205E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388092E-06" />
+      <inertia
+        ixx="1.48326095444485E-11"
+        ixy="-2.95623704685558E-17"
+        ixz="2.64919963006566E-14"
+        iyy="2.3575534734401E-11"
+        iyz="4.43187718534934E-16"
+        izz="1.17180314908483E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="2"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="0 1.5708 0" />
+    <parent
+      link="Empty_Link1" />
+    <child
+      link="Empty_Link2" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link3">
+    <inertial>
+      <origin
+        xyz="2.49776533345347E-08 0.00734302125348268 -2.0654719323776E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388072E-06" />
+      <inertia
+        ixx="1.48326095444475E-11"
+        ixy="-2.95623703132235E-17"
+        ixz="2.6491996300594E-14"
+        iyy="2.35755347344009E-11"
+        iyz="4.43187718538046E-16"
+        izz="1.17180314908487E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="3"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="3.1416 -1.5708 0" />
+    <parent
+      link="Empty_Link2" />
+    <child
+      link="Empty_Link3" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link4">
+    <inertial>
+      <origin
+        xyz="2.49776533900459E-08 0.00734302125348263 -2.06547192405093E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388029E-06" />
+      <inertia
+        ixx="1.48326095444473E-11"
+        ixy="-2.95623705419663E-17"
+        ixz="2.64919963007713E-14"
+        iyy="2.35755347344E-11"
+        iyz="4.43187718573439E-16"
+        izz="1.17180314908479E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="4"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="0 1.5708 0" />
+    <parent
+      link="Empty_Link3" />
+    <child
+      link="Empty_Link4" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link5">
+    <inertial>
+      <origin
+        xyz="2.49776533206569E-08 0.00734302125348271 -2.06547192127537E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388079E-06" />
+      <inertia
+        ixx="1.48326095444476E-11"
+        ixy="-2.95623701121492E-17"
+        ixz="2.64919963007014E-14"
+        iyy="2.35755347344014E-11"
+        iyz="4.43187718235788E-16"
+        izz="1.17180314908493E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="5"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="3.1416 -1.5708 0" />
+    <parent
+      link="Empty_Link4" />
+    <child
+      link="Empty_Link5" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link6">
+    <inertial>
+      <origin
+        xyz="2.49776533900459E-08 0.00734302125348268 -2.06547192266315E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388023E-06" />
+      <inertia
+        ixx="1.48326095444471E-11"
+        ixy="-2.9562370579419E-17"
+        ixz="2.64919963008162E-14"
+        iyy="2.35755347344001E-11"
+        iyz="4.43187718388984E-16"
+        izz="1.17180314908482E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="6"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="0 1.5708 0" />
+    <parent
+      link="Empty_Link5" />
+    <child
+      link="Empty_Link6" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link7">
+    <inertial>
+      <origin
+        xyz="2.05567023403574E-08 0.00624272608816939 -2.64561102469862E-08"
+        rpy="0 0 0" />
+      <mass
+        value="2.39914150256409E-05" />
+      <inertia
+        ixx="5.3933939354598E-11"
+        ixy="-1.73529932407652E-16"
+        ixz="-2.10914966715774E-15"
+        iyy="6.10366976145738E-11"
+        iyz="1.68082717920022E-15"
+        izz="5.07992462735598E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link7.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="7"
+    type="revolute">
+    <origin
+      xyz="0 0.0035 0"
+      rpy="3.1416 -1.5708 0" />
+    <parent
+      link="Empty_Link6" />
+    <child
+      link="Empty_Link7" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link8">
+    <inertial>
+      <origin
+        xyz="2.49776533900459E-08 0.00734302125348266 -2.06547192543871E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388018E-06" />
+      <inertia
+        ixx="1.48326095444473E-11"
+        ixy="-2.9562370568807E-17"
+        ixz="2.64919963005229E-14"
+        iyy="2.35755347344E-11"
+        iyz="4.43187718513052E-16"
+        izz="1.17180314908482E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link8.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link8.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="8"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="0 1.5708 0" />
+    <parent
+      link="Empty_Link7" />
+    <child
+      link="Empty_Link8" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link9">
+    <inertial>
+      <origin
+        xyz="2.49776534178014E-08 0.00734302125348263 -2.0654719323776E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388005E-06" />
+      <inertia
+        ixx="1.48326095444468E-11"
+        ixy="-2.95623704143378E-17"
+        ixz="2.64919963008969E-14"
+        iyy="2.35755347343998E-11"
+        iyz="4.43187718432587E-16"
+        izz="1.17180314908478E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link9.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link9.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="9"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="3.1416 -1.5708 0" />
+    <parent
+      link="Empty_Link8" />
+    <child
+      link="Empty_Link9" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link10">
+    <inertial>
+      <origin
+        xyz="2.49776533345347E-08 0.00734302125348263 -2.06547193376538E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388037E-06" />
+      <inertia
+        ixx="1.4832609544447E-11"
+        ixy="-2.95623705211501E-17"
+        ixz="2.64919963004409E-14"
+        iyy="2.35755347344002E-11"
+        iyz="4.43187718493323E-16"
+        izz="1.17180314908482E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link10.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link10.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="10"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="0 1.5708 0" />
+    <parent
+      link="Empty_Link9" />
+    <child
+      link="Empty_Link10" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link11">
+    <inertial>
+      <origin
+        xyz="2.4977653445557E-08 0.00734302125348268 -2.06547192682649E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968387977E-06" />
+      <inertia
+        ixx="1.48326095444467E-11"
+        ixy="-2.95623705598653E-17"
+        ixz="2.64919963006041E-14"
+        iyy="2.3575534734399E-11"
+        iyz="4.431877182858E-16"
+        izz="1.17180314908472E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link11.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link11.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="11"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="3.1416 -1.5708 0" />
+    <parent
+      link="Empty_Link10" />
+    <child
+      link="Empty_Link11" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link12">
+    <inertial>
+      <origin
+        xyz="2.4977653445557E-08 0.00734302125348263 -2.06547193376538E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968387993E-06" />
+      <inertia
+        ixx="1.48326095444467E-11"
+        ixy="-2.956237060274E-17"
+        ixz="2.64919963006853E-14"
+        iyy="2.3575534734399E-11"
+        iyz="4.43187718625813E-16"
+        izz="1.17180314908474E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link12.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link12.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="12"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="0 1.5708 0" />
+    <parent
+      link="Empty_Link11" />
+    <child
+      link="Empty_Link12" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link13">
+    <inertial>
+      <origin
+        xyz="2.49776534178014E-08 0.00734302125348257 -2.06547192682649E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968388001E-06" />
+      <inertia
+        ixx="1.48326095444467E-11"
+        ixy="-2.95623704146892E-17"
+        ixz="2.64919963009244E-14"
+        iyy="2.35755347343997E-11"
+        iyz="4.43187718438153E-16"
+        izz="1.17180314908479E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link13.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link13.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="13"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="3.1416 -1.5708 0" />
+    <parent
+      link="Empty_Link12" />
+    <child
+      link="Empty_Link13" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link14">
+    <inertial>
+      <origin
+        xyz="2.49776533900459E-08 0.00734302125348263 -2.06547193376538E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968387983E-06" />
+      <inertia
+        ixx="1.48326095444465E-11"
+        ixy="-2.95623706884687E-17"
+        ixz="2.64919963006837E-14"
+        iyy="2.35755347343994E-11"
+        iyz="4.43187718805275E-16"
+        izz="1.17180314908478E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link14.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link14.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="14"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="0 1.5708 0" />
+    <parent
+      link="Empty_Link13" />
+    <child
+      link="Empty_Link14" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link15">
+    <inertial>
+      <origin
+        xyz="2.49776534316792E-08 0.00734302125348263 -2.06547193792872E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968387991E-06" />
+      <inertia
+        ixx="1.48326095444468E-11"
+        ixy="-2.95623704416001E-17"
+        ixz="2.64919963006388E-14"
+        iyy="2.35755347343994E-11"
+        iyz="4.43187718575839E-16"
+        izz="1.17180314908477E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link15.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link15.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="15"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="3.1416 -1.5708 0" />
+    <parent
+      link="Empty_Link14" />
+    <child
+      link="Empty_Link15" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link16">
+    <inertial>
+      <origin
+        xyz="2.49776533900459E-08 0.00734302125348257 -2.06547193654094E-08"
+        rpy="0 0 0" />
+      <mass
+        value="9.46449968387981E-06" />
+      <inertia
+        ixx="1.48326095444465E-11"
+        ixy="-2.9562370656222E-17"
+        ixz="2.64919963008392E-14"
+        iyy="2.35755347343991E-11"
+        iyz="4.43187718665037E-16"
+        izz="1.17180314908474E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link16.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.780392156862745 0.780392156862745 0.780392156862745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link16.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="16"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="0 1.5708 0" />
+    <parent
+      link="Empty_Link15" />
+    <child
+      link="Empty_Link16" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link17">
+    <inertial>
+      <origin
+        xyz="2.75940868765812E-09 0.00812159738627427 4.06375649797397E-09"
+        rpy="0 0 0" />
+      <mass
+        value="2.07330062853541E-05" />
+      <inertia
+        ixx="4.57391703365383E-11"
+        ixy="7.60422556212829E-18"
+        ixz="-1.60946559419159E-15"
+        iyy="5.43763964278766E-11"
+        iyz="6.94667007723537E-17"
+        izz="4.56123912344396E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link17.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link17.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="17"
+    type="revolute">
+    <origin
+      xyz="0 0.0015 0"
+      rpy="3.1416 -1.5708 0" />
+    <parent
+      link="Empty_Link16" />
+    <child
+      link="Empty_Link17" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.52"
+      upper="0.52"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Empty_Link18">
+    <inertial>
+      <origin
+        xyz="1.38777878078145E-17 0.001795934428099 0"
+        rpy="0 0 0" />
+      <mass
+        value="3.15917469173972E-05" />
+      <inertia
+        ixx="6.01004123231045E-11"
+        ixy="3.00065114053845E-27"
+        ixz="4.8467614016779E-27"
+        iyy="6.75708805269737E-11"
+        iyz="7.80350659925952E-27"
+        izz="6.01004123231046E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link18.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://end/meshes/Empty_Link18.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="18"
+    type="fixed">
+    <origin
+      xyz="0 0.0095 0"
+      rpy="0 0 0" />
+    <parent
+      link="Empty_Link17" />
+    <child
+      link="Empty_Link18" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

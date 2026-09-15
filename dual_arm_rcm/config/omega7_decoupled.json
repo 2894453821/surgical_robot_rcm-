@@ -1,0 +1,48 @@
+{
+  "device_index": 0,
+  "expected_serial": 11255,
+  "gravity_compensation": true,
+  "position_scale": 0.2,
+  "orientation_scale": 1.0,
+  "axis_alignment": [
+    [
+      0,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "clutch_source": "gripper",
+  "engage_travel_m": 0.004,
+  "release_travel_m": 0.002,
+  "max_target_translation_m": 0.02,
+  "max_target_rotation_deg": 90,
+  "translation_step_m": 0.0003,
+  "rotation_step_deg": 0.6,
+  "rotation_only": false,
+  "sample_rate_hz": 1000,
+  "input_timeout_s": 0.05,
+  "consumer_timeout_s": 0.5,
+  "decoupled_reference_extension_m": 0.1,
+  "decoupled_rotation_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "decoupled_wrist_speed_deg_s": 120.0,
+  "version_name": "有限制仿真版本",
+  "decoupled_unlimited_commands": false,
+  "decoupled_max_reference_step_m": 0.00045,
+  "decoupled_rcm_recovery_m": 0.0003,
+  "decoupled_rigid_step_scale": 1.0,
+  "decoupled_command_ramp_substeps": 5
+}

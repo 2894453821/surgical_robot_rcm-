@@ -1,0 +1,918 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="urdf1">
+    <mujoco>
+	<compiler 
+	meshdir="../meshes/" 
+	balanceinertia="true" 
+	discardvisual="false" />
+</mujoco>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.193990794574023 -0.0942024176593533 -0.37852409558029"
+        rpy="0 0 0" />
+      <mass
+        value="180.604340696559" />
+      <inertia
+        ixx="9.87358855556956"
+        ixy="0.00688992637638772"
+        ixz="0.581636825092041"
+        iyy="12.1221834057767"
+        iyz="-0.018796179074181"
+        izz="8.39281022580247" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="UR1_Link">
+    <inertial>
+      <origin
+        xyz="-1.38777878078145E-16 2.84494650060196E-16 0.0778000000000001"
+        rpy="0 0 0" />
+      <mass
+        value="0.124407069082157" />
+      <inertia
+        ixx="0.00011322080012052"
+        ixy="-1.13236144605757E-35"
+        ixz="-1.16407573167323E-19"
+        iyy="0.00011322080012052"
+        iyz="1.60111284778438E-20"
+        izz="0.000223932724347883" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR1_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.686274509803922 0.941176470588235 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="UR1"
+    type="revolute">
+    <origin
+      xyz="0 0 0.121299712855302"
+      rpy="0 0 3.14159265358979" />
+    <parent
+      link="base_link" />
+    <child
+      link="UR1_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="UR2_Link">
+    <inertial>
+      <origin
+        xyz="0.203999999992753 -2.87374687935049E-09 0.0780177450524839"
+        rpy="0 0 0" />
+      <mass
+        value="1.13750347661916" />
+      <inertia
+        ixx="0.00159060353537834"
+        ixy="-2.75610774021313E-10"
+        ixz="-2.14068075183023E-10"
+        iyy="0.0122312628963764"
+        iyz="-3.60351428083478E-12"
+        izz="0.0124526867466073" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR2_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.686274509803922 0.941176470588235 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="UR2"
+    type="revolute">
+    <origin
+      xyz="0 0.0793 0"
+      rpy="1.5708 -1.5708 0" />
+    <parent
+      link="UR1_Link" />
+    <child
+      link="UR2_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="UR3_Link">
+    <inertial>
+      <origin
+        xyz="0.1953918431317 2.46392528602257E-08 0.0573171874476799"
+        rpy="0 0 0" />
+      <mass
+        value="2.35063170036448" />
+      <inertia
+        ixx="0.00197850796311706"
+        ixy="4.33465420881594E-08"
+        ixz="-0.000925378234897013"
+        iyy="0.022691388962194"
+        iyz="-1.16681472908587E-08"
+        izz="0.0226422831561296" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR3_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="UR3"
+    type="revolute">
+    <origin
+      xyz="0.408000000000006 0 0"
+      rpy="3.14159265358979 0 0" />
+    <parent
+      link="UR2_Link" />
+    <child
+      link="UR3_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="UR4_Link">
+    <inertial>
+      <origin
+        xyz="3.00805408914862E-07 0.000265636812172065 -0.00278948390708919"
+        rpy="0 0 0" />
+      <mass
+        value="0.579816516673379" />
+      <inertia
+        ixx="0.000547127586666366"
+        ixy="-3.16984066020549E-09"
+        ixz="6.1379793102088E-09"
+        iyy="0.000454703527345635"
+        iyz="-4.61811627160534E-05"
+        izz="0.000523273813026745" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR4_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.686274509803922 0.941176470588235 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR4_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="UR4"
+    type="revolute">
+    <origin
+      xyz="0.376 0 -0.0422002871446966"
+      rpy="3.14159265358979 0 1.57079632679489" />
+    <parent
+      link="UR3_Link" />
+    <child
+      link="UR4_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="UR5_Link">
+    <inertial>
+      <origin
+        xyz="-3.0079496873836E-07 -0.000265636775334838 -0.00278948390460787"
+        rpy="0 0 0" />
+      <mass
+        value="0.579816517078894" />
+      <inertia
+        ixx="0.000547127586673879"
+        ixy="-3.16989158414626E-09"
+        ixz="-6.13800728598388E-09"
+        iyy="0.000454703527558041"
+        iyz="4.61811627305057E-05"
+        izz="0.000523273813305291" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR5_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.686274509803922 0.941176470588235 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR5_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="UR5"
+    type="revolute">
+    <origin
+      xyz="0 0.1025 0"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="UR4_Link" />
+    <child
+      link="UR5_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="UR6_Link">
+    <inertial>
+      <origin
+        xyz="0.000863618076591466 0.0661675386245766 0.0204018166303183"
+        rpy="0 0 0" />
+      <mass
+        value="0.705695999692039" />
+      <inertia
+        ixx="0.00741994650886253"
+        ixy="2.33924386258413E-06"
+        ixz="-1.08424094207793E-07"
+        iyy="0.000363330676743228"
+        iyz="-0.000198130362884857"
+        izz="0.00736307551580716" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR6_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/UR6_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="UR6"
+    type="revolute">
+    <origin
+      xyz="0 -0.0939999999999999 0"
+      rpy="1.5707963267949 0 0" />
+    <parent
+      link="UR5_Link" />
+    <child
+      link="UR6_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="line_Link">
+    <inertial>
+      <origin
+        xyz="-5.42192334918035E-08 -0.0387040664814229 -0.147837133441313"
+        rpy="0 0 0" />
+      <mass
+        value="0.323226937233858" />
+      <inertia
+        ixx="0.000768899911374974"
+        ixy="-7.66002994386926E-10"
+        ixz="-8.70395464005237E-12"
+        iyy="0.000855946522769702"
+        iyz="-4.76878727818858E-05"
+        izz="0.000442582958438201" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/line_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/line_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="line"
+    type="prismatic">
+    <origin
+      xyz="0.0005 0.14211 0.05"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="UR6_Link" />
+    <child
+      link="line_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="xz_Link">
+    <inertial>
+      <origin
+        xyz="-3.76054104522794E-10 -4.81008566310948E-09 0.194510585452654"
+        rpy="0 0 0" />
+      <mass
+        value="0.000928545343310895" />
+      <inertia
+        ixx="1.09245512921523E-05"
+        ixy="6.22888064788793E-13"
+        ixz="8.91257338240407E-14"
+        iyy="1.09245476093608E-05"
+        iyz="7.86507548834165E-14"
+        izz="3.33688520692907E-09" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/xz_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/xz_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="xz"
+    type="revolute">
+    <origin
+      xyz="0 -0.0851590097708629 0.00229999999999997"
+      rpy="0 0 0" />
+    <parent
+      link="line_Link" />
+    <child
+      link="xz_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="sg1_Link">
+    <inertial>
+      <origin
+        xyz="0.00114023817946585 -2.91113314287994E-08 2.26250506663028E-08"
+        rpy="0 0 0" />
+      <mass
+        value="1.14926315327356E-05" />
+      <inertia
+        ixx="2.79334158955895E-11"
+        ixy="1.90305335277494E-16"
+        ixz="-3.20743848790894E-16"
+        iyy="1.56624950974246E-11"
+        iyz="-2.30998896882453E-14"
+        izz="1.76977698058838E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg1_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sg1"
+    type="revolute">
+    <origin
+      xyz="0 0 0.383"
+      rpy="1.5708 -1.5708 0" />
+    <parent
+      link="xz_Link" />
+    <child
+      link="sg1_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.523"
+      upper="0.523"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="sg2_Link">
+    <inertial>
+      <origin
+        xyz="0.0011402381794654 2.91113312900215E-08 -2.26250507773251E-08"
+        rpy="0 0 0" />
+      <mass
+        value="1.14926315327343E-05" />
+      <inertia
+        ixx="2.79334158955879E-11"
+        ixy="-1.90305334858378E-16"
+        ixz="3.20743848569283E-16"
+        iyy="1.56624950974206E-11"
+        iyz="-2.30998896868413E-14"
+        izz="1.76977698058821E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg2_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sg2"
+    type="revolute">
+    <origin
+      xyz="0.0021 0 0"
+      rpy="1.5708 0 0" />
+    <parent
+      link="sg1_Link" />
+    <child
+      link="sg2_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.523"
+      upper="0.523"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="sg3_Link">
+    <inertial>
+      <origin
+        xyz="0.00114023817946585 -2.91113311789992E-08 2.26250506663028E-08"
+        rpy="0 0 0" />
+      <mass
+        value="1.14926315327383E-05" />
+      <inertia
+        ixx="2.79334158955932E-11"
+        ixy="1.90305333497753E-16"
+        ixz="-3.20743848365128E-16"
+        iyy="1.56624950974272E-11"
+        iyz="-2.30998896880597E-14"
+        izz="1.76977698058886E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg3_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sg3"
+    type="revolute">
+    <origin
+      xyz="0.00209999999999999 0 0"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="sg2_Link" />
+    <child
+      link="sg3_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.523"
+      upper="0.523"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="sg4_Link">
+    <inertial>
+      <origin
+        xyz="0.00114023817946585 2.91113312900215E-08 -2.26250508605919E-08"
+        rpy="0 0 0" />
+      <mass
+        value="1.14926315327354E-05" />
+      <inertia
+        ixx="2.79334158955895E-11"
+        ixy="-1.90305334532949E-16"
+        ixz="3.20743848624792E-16"
+        iyy="1.5662495097423E-11"
+        iyz="-2.30998896868912E-14"
+        izz="1.76977698058834E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg4_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg4_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sg4"
+    type="revolute">
+    <origin
+      xyz="0.00209999999999999 0 0"
+      rpy="1.5707963267949 0 0" />
+    <parent
+      link="sg3_Link" />
+    <child
+      link="sg4_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.523"
+      upper="0.523"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="sg5_Link">
+    <inertial>
+      <origin
+        xyz="0.00114023817946585 -2.91113312067548E-08 2.26250507773251E-08"
+        rpy="0 0 0" />
+      <mass
+        value="1.1492631532736E-05" />
+      <inertia
+        ixx="2.793341589559E-11"
+        ixy="1.90305333581643E-16"
+        ixz="-3.20743848499661E-16"
+        iyy="1.56624950974249E-11"
+        iyz="-2.30998896882761E-14"
+        izz="1.76977698058835E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg5_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg5_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sg5"
+    type="revolute">
+    <origin
+      xyz="0.00209999999999999 0 0"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="sg4_Link" />
+    <child
+      link="sg5_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.523"
+      upper="0.523"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="sg6_Link">
+    <inertial>
+      <origin
+        xyz="0.00185232069091734 -8.99488816763494E-11 2.29492433390099E-09"
+        rpy="0 0 0" />
+      <mass
+        value="2.29095090684603E-05" />
+      <inertia
+        ixx="5.91963393908188E-11"
+        ixy="2.42934916658858E-17"
+        ixz="4.10547543600651E-16"
+        iyy="5.16919270229064E-11"
+        iyz="4.47518324803336E-15"
+        izz="5.04210647259805E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg6_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/sg6_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sg6"
+    type="revolute">
+    <origin
+      xyz="0.0021 0 0"
+      rpy="1.5708 0 0" />
+    <parent
+      link="sg5_Link" />
+    <child
+      link="sg6_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.523"
+      upper="0.523"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="fix_Link">
+    <inertial>
+      <origin
+        xyz="0 0 0.00128179012345653"
+        rpy="0 0 0" />
+      <mass
+        value="2.5446900494076E-05" />
+      <inertia
+        ixx="4.91449204759425E-11"
+        ixy="4.45894182506183E-41"
+        ixz="-3.27058348127735E-27"
+        iyy="4.91449204759425E-11"
+        iyz="1.25829311173545E-27"
+        izz="3.81703507411132E-11" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/fix_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdf1/meshes/fix_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fix"
+    type="fixed">
+    <origin
+      xyz="0.004 0 0"
+      rpy="0 -1.5708 0" />
+    <parent
+      link="sg6_Link" />
+    <child
+      link="fix_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

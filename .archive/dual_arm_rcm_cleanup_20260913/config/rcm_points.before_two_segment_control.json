@@ -1,0 +1,55 @@
+{
+  "coordinate_frame": "world",
+  "selection_mode": "capture_from_current_shaft_axis",
+  "tolerance_m": 0.0002,
+  "left": {
+    "status": "recorded",
+    "point_world_m": [
+      -0.3091038747407028,
+      -0.6186751152133235,
+      0.7540466678433824
+    ],
+    "shaft_interpolation_mu": 0.6999999999999992,
+    "shaft_bottom_site": "left_ee_cyl_bottom",
+    "shaft_top_site": "left_ee_cyl_top",
+    "reference_pose": {
+      "aubo_joint_names": [
+        "left_j1",
+        "left_j2",
+        "left_j3",
+        "left_j4",
+        "left_j5",
+        "left_j6"
+      ],
+      "aubo_joint_positions_rad": [
+        -0.116,
+        0.314,
+        -2.01,
+        -0.88,
+        -1.63,
+        -1.51
+      ],
+      "end_effector_positions": {
+        "left_ee_line": 0.084,
+        "left_ee_xz": 0.0,
+        "left_ee_sg13_tendon": 0.0,
+        "left_ee_sg24_tendon": 0.0,
+        "left_ee_sg5": 0.0,
+        "left_ee_sg6": 0.0
+      }
+    },
+    "reference_axis_world": [
+      0.0508980743056741,
+      -0.9818675186137624,
+      -0.18260767213681614
+    ],
+    "source": "interactive_xz_shaft_selector",
+    "recorded_at": "2026-08-31T21:52:03+08:00"
+  },
+  "right": {
+    "status": "not_configured",
+    "point_world_m": null,
+    "shaft_bottom_site": "right_ee_cyl_bottom",
+    "shaft_top_site": "right_ee_cyl_top"
+  }
+}

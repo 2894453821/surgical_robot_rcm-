@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 当前 mjmodel.xml 的长杆和第一节蛇骨，使用同一套修正坐标系。
+     sg1 对应原 end.urdf 的关节 2 / Empty_Link2。
+     此文件用于运动学和外观检查，不包含碰撞体或位置执行器。
+     effort、velocity 和 damping 为仿真示例参数，未作真实硬件标定。 -->
+<robot name="end_xz_sg1_corrected">
+  <!-- MuJoCo 导入选项；ROS 工具可忽略这个扩展。 -->
+  <mujoco>
+    <compiler meshdir="../meshes" discardvisual="false"/>
+  </mujoco>
+
+  <!-- 固定参考系：原点放在长杆尾部。 -->
+  <link name="base_link"/>
+
+  <link name="xz_Link">
+    <inertial>
+      <origin xyz="4.25124593861e-09 -2.3538748728e-10 0.179821227703" rpy="0 0 0"/>
+      <mass value="0.000858485984205971"/>
+      <inertia ixx="8.53665577378e-06" ixy="-3.968570857e-13" ixz="-5.06004776652e-14"
+               iyy="8.53665348283e-06" iyz="8.56516285844e-14" izz="3.082052141e-09"/>
+    </inertial>
+    <visual name="xz_visual">
+      <!-- 网格原来的 +Y 转到连杆的 +Z，再将杆尾移到连杆原点。 -->
+      <origin xyz="0 0 0.345" rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <mesh filename="package://end/meshes/Empty_Link1.STL"/>
+      </geometry>
+      <material name="shaft_white"><color rgba="1 1 1 1"/></material>
+    </visual>
+  </link>
+
+  <joint name="xz" type="revolute">
+    <parent link="base_link"/>
+    <child link="xz_Link"/>
+    <!-- 关节原点与网格原点是不同的设置。 -->
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="5" velocity="1"/>
+    <dynamics damping="1" friction="0"/>
+  </joint>
+
+  <link name="sg1_Link">
+    <inertial>
+      <origin xyz="0.000843021253483 -2.0654719296e-08 2.49776533345e-08" rpy="0 0 0"/>
+      <mass value="9.46449968388092e-06"/>
+      <inertia ixx="2.35755347344e-11" ixy="4.43187718535e-16" ixz="-2.95623704686e-17"
+               iyy="1.17180314908e-11" iyz="2.64919963007e-14" izz="1.48326095444e-11"/>
+    </inertial>
+    <visual name="sg1_visual">
+      <!-- 网格 +Y 转到连杆 +X，圆弧接口中心移到连杆原点。 -->
+      <origin xyz="-0.0065 0 0" rpy="-1.5707963267948966 -1.5707963267948966 0"/>
+      <geometry>
+        <mesh filename="package://end/meshes/Empty_Link2.STL"/>
+      </geometry>
+      <material name="snake_gray"><color rgba="0.780392 0.780392 0.780392 1"/></material>
+    </visual>
+  </link>
+
+  <joint name="sg1" type="revolute">
+    <parent link="xz_Link"/>
+    <child link="sg1_Link"/>
+    <!-- 沿长杆 +Z 到达首个铰接中心，使蛇骨局部 +X 沿长杆方向。 -->
+    <origin xyz="0 0 0.353" rpy="1.5707963267948966 -1.5707963267948966 0"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-0.52" upper="0.52" effort="500" velocity="1"/>
+    <dynamics damping="200" friction="0"/>
+  </joint>
+</robot>

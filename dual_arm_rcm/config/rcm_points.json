@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": "world",
+  "selection_mode": "capture_from_current_shaft_axis",
+  "tolerance_m": 0.0002,
+  "left": {
+    "status": "recorded",
+    "point_world_m": [
+      -0.4132270985085925,
+      -0.4466335175204557,
+      1.0386470069533797
+    ],
+    "shaft_interpolation_mu": 0.7,
+    "shaft_bottom_site": "left_ee_cyl_bottom",
+    "shaft_top_site": "left_ee_cyl_top",
+    "reference_pose": {
+      "aubo_joint_names": [
+        "left_j1",
+        "left_j2",
+        "left_j3",
+        "left_j4",
+        "left_j5",
+        "left_j6"
+      ],
+      "aubo_joint_positions_rad": [
+        1.45,
+        1.45,
+        -0.0628,
+        1.51,
+        2.64,
+        4.59
+      ],
+      "end_effector_positions": {
+        "left_ee_line": 0.0,
+        "left_ee_xz": 0.0,
+        "left_ee_seg1_odd": 0.0,
+        "left_ee_seg1_even": 0.0,
+        "left_ee_seg2_odd": 0.0,
+        "left_ee_seg2_even": 0.0
+      }
+    },
+    "reference_axis_world": [
+      -0.0180856135661322,
+      0.9297007754381889,
+      -0.36787141602952383
+    ],
+    "source": "screenshot_actuator_targets_forward_kinematics",
+    "recorded_at": "2026-09-15T15:17:04+08:00",
+    "reference_model": "end_two_segment_sg1_sg6_sg7_sg16",
+    "reference_pose_update": {
+      "date": "2026-09-15",
+      "method": "screenshot_targets_recompute_world_rcm_preserve_mu",
+      "note": "按截图ctrl设置六轴参考姿态，line及腕部为0；保留mu=0.7，重新计算世界RCM点。截图目标值不等同实测关节角。"
+    }
+  },
+  "right": {
+    "status": "not_configured",
+    "point_world_m": null,
+    "shaft_bottom_site": "right_ee_cyl_bottom",
+    "shaft_top_site": "right_ee_cyl_top"
+  }
+}

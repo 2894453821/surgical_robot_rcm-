@@ -1,0 +1,239 @@
+<mujoco model="dual_aubo_i5h_side_mount">
+  <compiler angle="radian" meshdir="../aubo_i5_mjcf/meshes" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <visual>
+    <global offwidth="1280" offheight="960" />
+    <headlight ambient="0.6 0.6 0.6" diffuse="0.7 0.7 0.7" specular="0.15 0.15 0.15" />
+  </visual>
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" type="mesh" density="2700" />
+    </default>
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.08 0.20 0.32" rgb2="0.015 0.05 0.10" width="512" height="512" />
+    <texture name="floor_checker" type="2d" builtin="checker" rgb1="0.025 0.10 0.19" rgb2="0.16 0.30 0.45" mark="edge" markrgb="0.37 0.50 0.64" width="512" height="512" />
+    <material name="floor_checker" texture="floor_checker" texrepeat="8 8" texuniform="true" reflectance="0.05" />
+    <material name="Opaque(63,63,63)" specular="0.5" shininess="0.5" rgba="0.250980 0.250980 0.250980 1.0" />
+    <material name="Opaque(229,234,237)" specular="0.5" shininess="0.5" rgba="0.898039 0.917647 0.929412 1.0" />
+    <material name="Opaque(232,133,0)" specular="0.5" shininess="0.5" rgba="0.909804 0.521569 0.000000 1.0" />
+    <material name="Opaque(202,209,238)" specular="0.5" shininess="0.5" rgba="0.792157 0.819608 0.933333 1.0" />
+    <material name="Opaque(255,255,255)" specular="0.5" shininess="0.5" rgba="1.000000 1.000000 1.000000 1.0" />
+    <mesh file="visual/base_link_0.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/base_link_1.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/shoulder_link_0.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/shoulder_link_1.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/upper_arm_link_0.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/upper_arm_link_1.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/forearm_link_0.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/forearm_link_1.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/wrist_1_link_0.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/wrist_1_link_1.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/wrist_2_link_0.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/wrist_2_link_1.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/wrist_3_link_0.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/wrist_3_link_1.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/wrist_3_link_2.obj" scale="0.001 0.001 0.001" />
+    <mesh file="visual/wrist_3_link_3.obj" scale="0.001 0.001 0.001" />
+    <mesh file="collision/base_link_collision.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/shoulder_link_collision.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/upper_arm_link_collision_0.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/upper_arm_link_collision_1.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/upper_arm_link_collision_2.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/forearm_link_collision_0.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/forearm_link_collision_1.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/forearm_link_collision_2.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/wrist_1_link_collision.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/wrist_2_link_collision.stl" scale="0.001 0.001 0.001" />
+    <mesh file="collision/wrist_3_link_collision.stl" scale="0.001 0.001 0.001" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor_checker" />
+    <geom name="main_column" type="box" pos="0 0 0.775" size="0.09 0.09 0.775" rgba="0.78 0.78 0.75 1" />
+    <geom name="left_support" type="cylinder" pos="-0.19 0 1.4" quat="0.7071067812 0 0.7071067812 0" size="0.11 0.1" rgba="0.92 0.92 0.90 1" />
+    <geom name="right_support" type="cylinder" pos="0.19 0 1.4" quat="0.7071067812 0 0.7071067812 0" size="0.11 0.1" rgba="0.92 0.92 0.90 1" />
+    <geom name="left_mount_plate" type="cylinder" pos="-0.3 0 1.4" quat="0.7071067812 0 0.7071067812 0" size="0.15 0.012" rgba="0.85 0.85 0.83 1" />
+    <geom name="right_mount_plate" type="cylinder" pos="0.3 0 1.4" quat="0.7071067812 0 0.7071067812 0" size="0.15 0.012" rgba="0.85 0.85 0.83 1" />
+    <geom name="keepout_central_column_clearance" type="box" pos="0.0 0.0 0.775" size="0.125 0.125 0.8" rgba="0.85 0.08 0.08 0.12" contype="0" conaffinity="0" />
+    <body name="left_target" mocap="true" pos="0 0 -1">
+      <geom name="left_target_marker" type="sphere" size="0.035" rgba="0.95 0.12 0.16 0.75" contype="0" conaffinity="0" />
+      <site name="left_target_site" size="0.008" rgba="0.95 0.12 0.16 0.75" />
+      <site name="left_target_axis_origin" type="sphere" size="0.006075" rgba="0.95 0.95 0.95 1" />
+      <site name="left_target_axis_x" type="capsule" fromto="0 0 0 0.13 0 0" size="0.0045" rgba="1 0.08 0.08 1" />
+      <site name="left_target_axis_y" type="capsule" fromto="0 0 0 0 0.13 0" size="0.0045" rgba="0.08 1 0.08 1" />
+      <site name="left_target_axis_z" type="capsule" fromto="0 0 0 0 0 0.13" size="0.0045" rgba="0.12 0.38 1 1" />
+    </body>
+    <body name="right_target" mocap="true" pos="0 0 -1">
+      <geom name="right_target_marker" type="sphere" size="0.035" rgba="0.72 0.16 0.95 0.75" contype="0" conaffinity="0" />
+      <site name="right_target_site" size="0.008" rgba="0.72 0.16 0.95 0.75" />
+      <site name="right_target_axis_origin" type="sphere" size="0.006075" rgba="0.95 0.95 0.95 1" />
+      <site name="right_target_axis_x" type="capsule" fromto="0 0 0 0.13 0 0" size="0.0045" rgba="1 0.08 0.08 1" />
+      <site name="right_target_axis_y" type="capsule" fromto="0 0 0 0 0.13 0" size="0.0045" rgba="0.08 1 0.08 1" />
+      <site name="right_target_axis_z" type="capsule" fromto="0 0 0 0 0 0.13" size="0.0045" rgba="0.12 0.38 1 1" />
+    </body>
+    <camera name="overview" pos="0 -3.2 2.2" xyaxes="1 0 0 0 0.55 0.83" />
+    <camera name="front_view" pos="0 -3.4 1.42" xyaxes="1 0 0 0 0 1" fovy="42" />
+    <body name="left_base" pos="-0.3 0.0 1.4" quat="0.7071067812 0 -0.7071067812 0">
+      <inertial pos="5.28033e-09 0.00159669 0.0165705" quat="0.495398 0.50456 -0.50456 0.495398" mass="1.43822" diaginertia="0.0055319 0.003103 0.0028571" />
+      <geom mesh="base_link_0" material="Opaque(229,234,237)" class="visual" />
+      <geom mesh="base_link_1" material="Opaque(63,63,63)" class="visual" />
+      <geom mesh="base_link_collision" class="collision" />
+      <body name="left_shoulder_link" pos="0 0 0.0435">
+        <inertial pos="-4.18504e-07 -0.00538388 0.0698852" quat="0.997139 0.0755851 0 0" mass="3.99774" diaginertia="0.010612 0.0103292 0.00776575" />
+        <joint name="left_j1" pos="0 0 0" axis="0 0 1" range="-6.283185307 6.283185307" damping="8" />
+        <geom mesh="shoulder_link_0" pos="0 0 -0.0435" material="Opaque(63,63,63)" class="visual" />
+        <geom mesh="shoulder_link_1" pos="0 0 -0.0435" material="Opaque(232,133,0)" class="visual" />
+        <geom mesh="shoulder_link_collision" pos="0 0 -0.0435" class="collision" />
+        <body name="left_upper_arm_link" pos="0 -0.062 0.0785">
+          <inertial pos="4.51558e-10 -0.0717894 0.204" quat="1 0 -1.45662e-06 0" mass="10.2644" diaginertia="0.367413 0.361705 0.024156" />
+          <joint name="left_j2" pos="0 0 0" axis="0 -1 0" range="-6.283185307 6.283185307" damping="8" />
+          <geom mesh="upper_arm_link_0" pos="0 0.062 -0.122" material="Opaque(63,63,63)" class="visual" />
+          <geom mesh="upper_arm_link_1" pos="0 0.062 -0.122" material="Opaque(232,133,0)" class="visual" />
+          <geom mesh="upper_arm_link_collision_0" pos="0 0.062 -0.122" class="collision" />
+          <geom mesh="upper_arm_link_collision_1" pos="0 0.062 -0.122" class="collision" />
+          <geom mesh="upper_arm_link_collision_2" pos="0 0.062 -0.122" class="collision" />
+          <body name="left_forearm_link" pos="0 0 0.408">
+            <inertial pos="-8.5989e-08 0.0377796 0.186257" quat="0.999989 -0.00464387 0 0" mass="5.71706" diaginertia="0.110129 0.109714 0.00516198" />
+            <joint name="left_j3" pos="0 0 0" axis="0 1 0" range="-2.827433388 2.827433388" damping="8" />
+            <geom mesh="forearm_link_0" pos="0 0.062 -0.53" material="Opaque(63,63,63)" class="visual" />
+            <geom mesh="forearm_link_1" pos="0 0.062 -0.53" material="Opaque(232,133,0)" class="visual" />
+            <geom mesh="forearm_link_collision_0" pos="0 0.062 -0.53" class="collision" />
+            <geom mesh="forearm_link_collision_1" pos="0 0.062 -0.53" class="collision" />
+            <geom mesh="forearm_link_collision_2" pos="0 0.062 -0.53" class="collision" />
+            <body name="left_wrist_1_link" pos="0 -0.0175 0.376">
+              <inertial pos="4.04369e-07 -0.0378176 0.010378" quat="0.996128 0.0879183 0 0" mass="1.19598" diaginertia="0.001481 0.00143005 0.000971945" />
+              <joint name="left_j4" pos="0 0 0" axis="0 -1 0" range="-6.283185307 6.283185307" damping="8" />
+              <geom mesh="wrist_1_link_0" pos="0 0.0795 -0.906" material="Opaque(63,63,63)" class="visual" />
+              <geom mesh="wrist_1_link_1" pos="0 0.0795 -0.906" material="Opaque(232,133,0)" class="visual" />
+              <geom mesh="wrist_1_link_collision" pos="0 0.0795 -0.906" class="collision" />
+              <body name="left_wrist_2_link" pos="0 -0.042 0.06056">
+                <inertial pos="-3.83591e-07 -0.0103783 0.0378173" quat="0.766536 0.642201 0 0" mass="1.19598" diaginertia="0.001481 0.00143005 0.000971945" />
+                <joint name="left_j5" pos="0 0 0" axis="0 0 1" range="-6.283185307 6.283185307" damping="8" />
+                <geom mesh="wrist_2_link_0" pos="0 0.1215 -0.96656" material="Opaque(63,63,63)" class="visual" />
+                <geom mesh="wrist_2_link_1" pos="0 0.1215 -0.96656" material="Opaque(232,133,0)" class="visual" />
+                <geom mesh="wrist_2_link_collision" pos="0 0.1215 -0.96656" class="collision" />
+                <body name="left_wrist_3_link" pos="0 -0.06056 0.042">
+                  <inertial pos="4.15409e-09 -0.0185535 0.000352259" quat="0.707088 -0.00519777 0.00519777 0.707088" mass="0.192478" diaginertia="0.000169015 0.000104 0.000100985" />
+                  <joint name="left_j6" pos="0 0 0" axis="0 -1 0" range="-6.283185307 6.283185307" damping="8" />
+                  <geom mesh="wrist_3_link_0" pos="0 0.18206 -1.00856" material="Opaque(229,234,237)" class="visual" />
+                  <geom mesh="wrist_3_link_1" pos="0 0.18206 -1.00856" material="Opaque(63,63,63)" class="visual" />
+                  <geom mesh="wrist_3_link_2" pos="0 0.18206 -1.00856" material="Opaque(63,63,63)" class="visual" />
+                  <geom mesh="wrist_3_link_3" pos="0 0.18206 -1.00856" material="Opaque(63,63,63)" class="visual" />
+                  <geom mesh="wrist_3_link_collision" pos="0 0.18206 -1.00856" class="collision" />
+                  <body name="left_tool0_link" pos="0 -0.0335 0" quat="0.7071068 0.7071068 0 0">
+                    <site name="left_attachment_site" pos="0 0 0" quat="1 0 0 0" group="3" />
+                    <site name="left_tcp" pos="0 0 0.2" quat="0 -0.7071068 -0.7071068 0" group="3" />
+                    <body name="left_tcp_axis_frame" pos="0 0 0.2" quat="0 -0.7071068 -0.7071068 0">
+                      <site name="left_tcp_axis_origin" type="sphere" size="0.0054" rgba="0.95 0.95 0.95 1" />
+                      <site name="left_tcp_axis_x" type="capsule" fromto="0 0 0 0.11 0 0" size="0.004" rgba="1 0.08 0.08 1" />
+                      <site name="left_tcp_axis_y" type="capsule" fromto="0 0 0 0 0.11 0" size="0.004" rgba="0.08 1 0.08 1" />
+                      <site name="left_tcp_axis_z" type="capsule" fromto="0 0 0 0 0 0.11" size="0.004" rgba="0.12 0.38 1 1" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="right_base" pos="0.3 0.0 1.4" quat="0.7071067812 0 0.7071067812 0">
+      <inertial pos="5.28033e-09 0.00159669 0.0165705" quat="0.495398 0.50456 -0.50456 0.495398" mass="1.43822" diaginertia="0.0055319 0.003103 0.0028571" />
+      <geom mesh="base_link_0" material="Opaque(229,234,237)" class="visual" />
+      <geom mesh="base_link_1" material="Opaque(63,63,63)" class="visual" />
+      <geom mesh="base_link_collision" class="collision" />
+      <body name="right_shoulder_link" pos="0 0 0.0435">
+        <inertial pos="-4.18504e-07 -0.00538388 0.0698852" quat="0.997139 0.0755851 0 0" mass="3.99774" diaginertia="0.010612 0.0103292 0.00776575" />
+        <joint name="right_j1" pos="0 0 0" axis="0 0 1" range="-6.283185307 6.283185307" damping="8" />
+        <geom mesh="shoulder_link_0" pos="0 0 -0.0435" material="Opaque(63,63,63)" class="visual" />
+        <geom mesh="shoulder_link_1" pos="0 0 -0.0435" material="Opaque(232,133,0)" class="visual" />
+        <geom mesh="shoulder_link_collision" pos="0 0 -0.0435" class="collision" />
+        <body name="right_upper_arm_link" pos="0 -0.062 0.0785">
+          <inertial pos="4.51558e-10 -0.0717894 0.204" quat="1 0 -1.45662e-06 0" mass="10.2644" diaginertia="0.367413 0.361705 0.024156" />
+          <joint name="right_j2" pos="0 0 0" axis="0 -1 0" range="-6.283185307 6.283185307" damping="8" />
+          <geom mesh="upper_arm_link_0" pos="0 0.062 -0.122" material="Opaque(63,63,63)" class="visual" />
+          <geom mesh="upper_arm_link_1" pos="0 0.062 -0.122" material="Opaque(232,133,0)" class="visual" />
+          <geom mesh="upper_arm_link_collision_0" pos="0 0.062 -0.122" class="collision" />
+          <geom mesh="upper_arm_link_collision_1" pos="0 0.062 -0.122" class="collision" />
+          <geom mesh="upper_arm_link_collision_2" pos="0 0.062 -0.122" class="collision" />
+          <body name="right_forearm_link" pos="0 0 0.408">
+            <inertial pos="-8.5989e-08 0.0377796 0.186257" quat="0.999989 -0.00464387 0 0" mass="5.71706" diaginertia="0.110129 0.109714 0.00516198" />
+            <joint name="right_j3" pos="0 0 0" axis="0 1 0" range="-2.827433388 2.827433388" damping="8" />
+            <geom mesh="forearm_link_0" pos="0 0.062 -0.53" material="Opaque(63,63,63)" class="visual" />
+            <geom mesh="forearm_link_1" pos="0 0.062 -0.53" material="Opaque(232,133,0)" class="visual" />
+            <geom mesh="forearm_link_collision_0" pos="0 0.062 -0.53" class="collision" />
+            <geom mesh="forearm_link_collision_1" pos="0 0.062 -0.53" class="collision" />
+            <geom mesh="forearm_link_collision_2" pos="0 0.062 -0.53" class="collision" />
+            <body name="right_wrist_1_link" pos="0 -0.0175 0.376">
+              <inertial pos="4.04369e-07 -0.0378176 0.010378" quat="0.996128 0.0879183 0 0" mass="1.19598" diaginertia="0.001481 0.00143005 0.000971945" />
+              <joint name="right_j4" pos="0 0 0" axis="0 -1 0" range="-6.283185307 6.283185307" damping="8" />
+              <geom mesh="wrist_1_link_0" pos="0 0.0795 -0.906" material="Opaque(63,63,63)" class="visual" />
+              <geom mesh="wrist_1_link_1" pos="0 0.0795 -0.906" material="Opaque(232,133,0)" class="visual" />
+              <geom mesh="wrist_1_link_collision" pos="0 0.0795 -0.906" class="collision" />
+              <body name="right_wrist_2_link" pos="0 -0.042 0.06056">
+                <inertial pos="-3.83591e-07 -0.0103783 0.0378173" quat="0.766536 0.642201 0 0" mass="1.19598" diaginertia="0.001481 0.00143005 0.000971945" />
+                <joint name="right_j5" pos="0 0 0" axis="0 0 1" range="-6.283185307 6.283185307" damping="8" />
+                <geom mesh="wrist_2_link_0" pos="0 0.1215 -0.96656" material="Opaque(63,63,63)" class="visual" />
+                <geom mesh="wrist_2_link_1" pos="0 0.1215 -0.96656" material="Opaque(232,133,0)" class="visual" />
+                <geom mesh="wrist_2_link_collision" pos="0 0.1215 -0.96656" class="collision" />
+                <body name="right_wrist_3_link" pos="0 -0.06056 0.042">
+                  <inertial pos="4.15409e-09 -0.0185535 0.000352259" quat="0.707088 -0.00519777 0.00519777 0.707088" mass="0.192478" diaginertia="0.000169015 0.000104 0.000100985" />
+                  <joint name="right_j6" pos="0 0 0" axis="0 -1 0" range="-6.283185307 6.283185307" damping="8" />
+                  <geom mesh="wrist_3_link_0" pos="0 0.18206 -1.00856" material="Opaque(229,234,237)" class="visual" />
+                  <geom mesh="wrist_3_link_1" pos="0 0.18206 -1.00856" material="Opaque(63,63,63)" class="visual" />
+                  <geom mesh="wrist_3_link_2" pos="0 0.18206 -1.00856" material="Opaque(63,63,63)" class="visual" />
+                  <geom mesh="wrist_3_link_3" pos="0 0.18206 -1.00856" material="Opaque(63,63,63)" class="visual" />
+                  <geom mesh="wrist_3_link_collision" pos="0 0.18206 -1.00856" class="collision" />
+                  <body name="right_tool0_link" pos="0 -0.0335 0" quat="0.7071068 0.7071068 0 0">
+                    <site name="right_attachment_site" pos="0 0 0" quat="1 0 0 0" group="3" />
+                    <site name="right_tcp" pos="0 0 0.2" quat="0 -0.7071068 -0.7071068 0" group="3" />
+                    <body name="right_tcp_axis_frame" pos="0 0 0.2" quat="0 -0.7071068 -0.7071068 0">
+                      <site name="right_tcp_axis_origin" type="sphere" size="0.0054" rgba="0.95 0.95 0.95 1" />
+                      <site name="right_tcp_axis_x" type="capsule" fromto="0 0 0 0.11 0 0" size="0.004" rgba="1 0.08 0.08 1" />
+                      <site name="right_tcp_axis_y" type="capsule" fromto="0 0 0 0 0.11 0" size="0.004" rgba="0.08 1 0.08 1" />
+                      <site name="right_tcp_axis_z" type="capsule" fromto="0 0 0 0 0 0.11" size="0.004" rgba="0.12 0.38 1 1" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="left_base" body2="left_shoulder_link" />
+    <exclude body1="left_shoulder_link" body2="left_upper_arm_link" />
+    <exclude body1="left_upper_arm_link" body2="left_forearm_link" />
+    <exclude body1="left_forearm_link" body2="left_wrist_1_link" />
+    <exclude body1="left_wrist_1_link" body2="left_wrist_2_link" />
+    <exclude body1="left_wrist_2_link" body2="left_wrist_3_link" />
+    <exclude body1="right_base" body2="right_shoulder_link" />
+    <exclude body1="right_shoulder_link" body2="right_upper_arm_link" />
+    <exclude body1="right_upper_arm_link" body2="right_forearm_link" />
+    <exclude body1="right_forearm_link" body2="right_wrist_1_link" />
+    <exclude body1="right_wrist_1_link" body2="right_wrist_2_link" />
+    <exclude body1="right_wrist_2_link" body2="right_wrist_3_link" />
+  </contact>
+  <actuator>
+    <position name="left_act_j1" joint="left_j1" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="left_act_j2" joint="left_j2" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="left_act_j3" joint="left_j3" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="left_act_j4" joint="left_j4" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="left_act_j5" joint="left_j5" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="left_act_j6" joint="left_j6" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="right_act_j1" joint="right_j1" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="right_act_j2" joint="right_j2" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="right_act_j3" joint="right_j3" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="right_act_j4" joint="right_j4" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="right_act_j5" joint="right_j5" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+    <position name="right_act_j6" joint="right_j6" kp="2000" kv="160" ctrlrange="-6.2831853 6.2831853" forcelimited="true" forcerange="-300 300" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0 0 0 0 0 0" />
+  </keyframe>
+</mujoco>

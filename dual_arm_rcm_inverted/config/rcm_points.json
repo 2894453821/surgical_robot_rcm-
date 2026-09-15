@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": "world",
+  "selection_mode": "capture_from_current_shaft_axis",
+  "tolerance_m": 0.0002,
+  "left": {
+    "status": "recorded",
+    "point_world_m": [
+      -0.2075852273445732,
+      -0.3487470537006956,
+      0.8437311633076248
+    ],
+    "shaft_interpolation_mu": 0.7,
+    "shaft_bottom_site": "left_ee_cyl_bottom",
+    "shaft_top_site": "left_ee_cyl_top",
+    "reference_pose": {
+      "aubo_joint_names": [
+        "left_j1",
+        "left_j2",
+        "left_j3",
+        "left_j4",
+        "left_j5",
+        "left_j6"
+      ],
+      "aubo_joint_positions_rad": [
+        1.19,
+        0.942,
+        -0.942,
+        0.942,
+        2.45,
+        -1.253185307179586
+      ],
+      "end_effector_positions": {
+        "left_ee_line": 0.075,
+        "left_ee_xz": 0.0,
+        "left_ee_seg1_odd": 0.0,
+        "left_ee_seg1_even": 0.0,
+        "left_ee_seg2_odd": 0.0,
+        "left_ee_seg2_even": 0.0
+      }
+    },
+    "reference_axis_world": [
+      0.5239825302307427,
+      0.7809356192589842,
+      -0.3399733321682387
+    ],
+    "source": "inverted_screenshot_pose_with_joint_branch_and_insertion_margin",
+    "recorded_at": "2026-09-15T15:17:04+08:00",
+    "reference_model": "end_two_segment_sg1_sg6_sg7_sg16",
+    "reference_pose_update": {
+      "date": "2026-09-15",
+      "method": "equivalent_j6_branch_and_midstroke_line",
+      "note": "最新截图六轴目标；J6减2pi，line取75mm。重新计算mu=0.7处支点，尚未优化固定入口附近工作空间。"
+    }
+  },
+  "right": {
+    "status": "not_configured",
+    "point_world_m": null,
+    "shaft_bottom_site": "right_ee_cyl_bottom",
+    "shaft_top_site": "right_ee_cyl_top"
+  }
+}

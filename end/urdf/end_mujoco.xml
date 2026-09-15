@@ -1,0 +1,146 @@
+<mujoco model="end">
+  <!-- Native MuJoCo model generated from end.urdf. -->
+  <compiler angle="radian" meshdir="../meshes" balanceinertia="true"/>
+  <option timestep="0.001" gravity="0 0 0" integrator="implicitfast"/>
+
+  <!-- The exported flexure links are extremely light.  Armature and damping
+       keep their independently controlled hinge joints numerically stable. -->
+  <default>
+    <joint damping="0.002" armature="0.00001"/>
+    <geom contype="0" conaffinity="0" density="0"/>
+    <position kp="0.1" kv="0.002" ctrllimited="true"/>
+  </default>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="Empty_Link1" file="Empty_Link1.STL"/>
+    <mesh name="Empty_Link2" file="Empty_Link2.STL"/>
+    <mesh name="Empty_Link3" file="Empty_Link3.STL"/>
+    <mesh name="Empty_Link4" file="Empty_Link4.STL"/>
+    <mesh name="Empty_Link5" file="Empty_Link5.STL"/>
+    <mesh name="Empty_Link6" file="Empty_Link6.STL"/>
+    <mesh name="Empty_Link7" file="Empty_Link7.STL"/>
+    <mesh name="Empty_Link8" file="Empty_Link8.STL"/>
+    <mesh name="Empty_Link9" file="Empty_Link9.STL"/>
+    <mesh name="Empty_Link10" file="Empty_Link10.STL"/>
+    <mesh name="Empty_Link11" file="Empty_Link11.STL"/>
+    <mesh name="Empty_Link12" file="Empty_Link12.STL"/>
+    <mesh name="Empty_Link13" file="Empty_Link13.STL"/>
+    <mesh name="Empty_Link14" file="Empty_Link14.STL"/>
+    <mesh name="Empty_Link15" file="Empty_Link15.STL"/>
+    <mesh name="Empty_Link16" file="Empty_Link16.STL"/>
+    <mesh name="Empty_Link17" file="Empty_Link17.STL"/>
+    <mesh name="Empty_Link18" file="Empty_Link18.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom type="mesh" rgba="0.564706 0.564706 0.564706 1" mesh="base_link"/>
+    <body name="Empty_Link1" pos="-0.090144 -0.2407 0.23143" quat="0.693519 0.693521 -0.13795 -0.13795">
+      <inertial pos="4.25125e-09 -0.165179 2.35387e-10" quat="0.707107 0.707107 0 0" mass="0.000858486" diaginertia="8.53666e-06 8.53665e-06 3.08205e-09"/>
+      <joint name="1" pos="0 0 0" axis="0 0 1" range="-3.14 3.14"/>
+      <geom type="mesh" rgba="1 1 1 1" mesh="Empty_Link1"/>
+      <body name="Empty_Link2" pos="0 0.0015 0" quat="0.707105 0 0.707108 0">
+        <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="2" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+        <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link2"/>
+        <body name="Empty_Link3" pos="0 0.0015 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+          <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="3" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+          <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link3"/>
+          <body name="Empty_Link4" pos="0 0.0015 0" quat="0.707105 0 0.707108 0">
+            <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="4" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+            <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link4"/>
+            <body name="Empty_Link5" pos="0 0.0015 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+              <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="5" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+              <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link5"/>
+              <body name="Empty_Link6" pos="0 0.0015 0" quat="0.707105 0 0.707108 0">
+                <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="6" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link6"/>
+                <body name="Empty_Link7" pos="0 0.0035 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+                  <inertial pos="2.05567e-08 0.00624273 -2.64561e-08" quat="0.707107 0 0 0.707107" mass="2.39914e-05" diaginertia="6.10367e-11 5.39339e-11 5.07992e-11"/>
+      <joint name="7" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                  <geom type="mesh" rgba="1 1 1 1" mesh="Empty_Link7"/>
+                  <body name="Empty_Link8" pos="0 0.0015 0" quat="0.707105 0 0.707108 0">
+                    <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="8" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                    <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link8"/>
+                    <body name="Empty_Link9" pos="0 0.0015 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+                      <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="9" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                      <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link9"/>
+                      <body name="Empty_Link10" pos="0 0.0015 0" quat="0.707105 0 0.707108 0">
+                        <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="10" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                        <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link10"/>
+                        <body name="Empty_Link11" pos="0 0.0015 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+                          <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="11" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                          <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link11"/>
+                          <body name="Empty_Link12" pos="0 0.0015 0" quat="0.707105 0 0.707108 0">
+                            <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="12" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                            <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link12"/>
+                            <body name="Empty_Link13" pos="0 0.0015 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+                              <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="13" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                              <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link13"/>
+                              <body name="Empty_Link14" pos="0 0.0015 0" quat="0.707105 0 0.707108 0">
+                                <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="14" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                                <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link14"/>
+                                <body name="Empty_Link15" pos="0 0.0015 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+                                  <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="15" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                                  <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link15"/>
+                                  <body name="Empty_Link16" pos="0 0.0015 0" quat="0.707105 0 0.707108 0">
+                                    <inertial pos="2.49777e-08 0.00734302 -2.06547e-08" quat="0.707107 0 0 0.707107" mass="9.4645e-06" diaginertia="2.35755e-11 1.48326e-11 1.1718e-11"/>
+      <joint name="16" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                                    <geom type="mesh" rgba="0.780392 0.780392 0.780392 1" mesh="Empty_Link16"/>
+                                    <body name="Empty_Link17" pos="0 0.0015 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+                                      <inertial pos="1.09338e-09 0.0100381 1.61021e-09" quat="0.707107 0.707107 0 0" mass="5.23248e-05" diaginertia="2.31974e-10 2.31848e-10 1.21947e-10"/>
+      <joint name="17" pos="0 0 0" axis="0 0 -1" range="-0.52 0.52"/>
+                                      <geom type="mesh" rgba="1 1 1 1" mesh="Empty_Link17"/>
+                                      <geom pos="0 0.0095 0" type="mesh" rgba="1 1 1 1" mesh="Empty_Link18"/>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- One slider per revolute joint appears in MuJoCo's Control panel. -->
+  <actuator>
+    <position name="joint_1" joint="1" ctrlrange="-3.14 3.14"/>
+    <position name="joint_2" joint="2" ctrlrange="-0.52 0.52"/>
+    <position name="joint_3" joint="3" ctrlrange="-0.52 0.52"/>
+    <position name="joint_4" joint="4" ctrlrange="-0.52 0.52"/>
+    <position name="joint_5" joint="5" ctrlrange="-0.52 0.52"/>
+    <position name="joint_6" joint="6" ctrlrange="-0.52 0.52"/>
+    <position name="joint_7" joint="7" ctrlrange="-0.52 0.52"/>
+    <position name="joint_8" joint="8" ctrlrange="-0.52 0.52"/>
+    <position name="joint_9" joint="9" ctrlrange="-0.52 0.52"/>
+    <position name="joint_10" joint="10" ctrlrange="-0.52 0.52"/>
+    <position name="joint_11" joint="11" ctrlrange="-0.52 0.52"/>
+    <position name="joint_12" joint="12" ctrlrange="-0.52 0.52"/>
+    <position name="joint_13" joint="13" ctrlrange="-0.52 0.52"/>
+    <position name="joint_14" joint="14" ctrlrange="-0.52 0.52"/>
+    <position name="joint_15" joint="15" ctrlrange="-0.52 0.52"/>
+    <position name="joint_16" joint="16" ctrlrange="-0.52 0.52"/>
+    <position name="joint_17" joint="17" ctrlrange="-0.52 0.52"/>
+  </actuator>
+</mujoco>

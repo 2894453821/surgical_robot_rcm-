@@ -1,0 +1,82 @@
+{
+  "units": "m",
+  "hardware_enabled": false,
+  "mount_orientation_verified": true,
+  "mount_orientation_source": "user_confirmed: outward-facing horizontal side mounts",
+  "robots": {
+    "left": {
+      "base_xyz": [-0.3, 0.0, 1.4],
+      "base_rpy_deg": [0.0, -90.0, 0.0]
+    },
+    "right": {
+      "base_xyz": [0.3, 0.0, 1.4],
+      "base_rpy_deg": [0.0, 90.0, 0.0]
+    }
+  },
+  "scene": {
+    "main_column_size_xy": [0.18, 0.18],
+    "main_column_height": 1.55,
+    "support_height": 1.4,
+    "support_arm_length": 0.2,
+    "support_diameter": 0.22,
+    "aubo_mount_diameter": 0.17,
+    "display_tcp_offset": 0.1,
+    "visual_warning_margin": 0.12
+  },
+  "i5h_joint_limits_deg": [
+    [-360.0, 360.0],
+    [-360.0, 360.0],
+    [-162.0, 162.0],
+    [-360.0, 360.0],
+    [-360.0, 360.0],
+    [-360.0, 360.0]
+  ],
+  "simulation_safety": {
+    "joint_speed_limit_deg_s": [30.0, 30.0, 30.0, 45.0, 45.0, 45.0],
+    "joint_acceleration_limit_deg_s2": [120.0, 120.0, 120.0, 180.0, 180.0, 180.0],
+    "stop_on_robot_contact": true,
+    "tcp_keepout_boxes": [
+      {
+        "name": "central_column_clearance",
+        "center_xyz": [0.0, 0.0, 0.775],
+        "half_size_xyz": [0.20, 0.20, 0.80]
+      }
+    ]
+  },
+  "task_space_control": {
+    "position_gain": 2.0,
+    "orientation_gain": 1.5,
+    "max_linear_speed_m_s": 0.12,
+    "max_angular_speed_rad_s": 0.50,
+    "damped_least_squares_lambda": 0.08,
+    "max_joint_speed_rad_s": 0.50,
+    "task_ready_joint_deg": [0.0, 28.65, -45.84, 0.0, 17.19, 0.0, 0.0, -28.65, 45.84, 0.0, -17.19, 0.0]
+  },
+  "omega_teleoperation": {
+    "left_master": "omega7",
+    "right_master": "omega6",
+    "clutch_mode": "button",
+    "position_scale": 3.0,
+    "orientation_scale": 1.0,
+    "max_translation_per_clutch_m": 0.45,
+    "max_rotation_per_clutch_deg": 45.0,
+    "clutch_source": {
+      "omega7": "gripper",
+      "omega6": "button"
+    },
+    "gripper_clutch": {
+      "engage_travel_m": 0.004,
+      "release_travel_m": 0.002
+    },
+    "realtime": {
+      "haptic_rate_hz": 1000.0,
+      "render_rate_hz": 60.0,
+      "input_timeout_s": 0.05,
+      "max_simulation_catchup_steps": 5
+    },
+    "axis_alignment": {
+      "left": [[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+      "right": [[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# OMEGA USB device observed on this workstation (1451:0402).
+# Allow plugdev members to open it after reconnecting or rebooting.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1451", ATTR{idProduct}=="0402", GROUP="plugdev", MODE="0660"

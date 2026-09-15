@@ -1,0 +1,174 @@
+Script started on 2026-07-05 10:55:40+08:00 [TERM="dumb" TTY="/dev/pts/2" COLUMNS="80" LINES="24"]
+约束场景: 圆台 + 球体
+UR锁定时器械自由度: line, xz, sg1_sg3, sg2_sg4, sg5, sg6
+双击mocap坐标架选中目标。
+Ctrl+鼠标右键拖动位置；Ctrl+鼠标左键拖动姿态。
+按K：切换UR参与/UR锁定；R：目标对齐末端；I：机器人完整复位；空格：暂停。
+X/Y/Z：绕mocap局部轴正转；A/S/D：对应局部轴反转。
+主从映射: 位置1:1，姿态1:1（旧版直接目标）
+控制器: legacy
+约束模式: 接触约束（可碰壁，不可穿透）
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=1.12 mm | 姿态误差=0.00° | 最小余量=4.89 mm
+ur_active | differential | 位置误差=0.40 mm | 姿态误差=0.00° | 最小余量=3.12 mm
+ur_active | differential | LEVER | 位置误差=1.15 mm | 姿态误差=0.00° | 最小余量=0.68 mm
+ur_active | differential | LEVER | 位置误差=1.40 mm | 姿态误差=0.00° | 最小余量=0.54 mm
+ur_active | differential | LEVER | 位置误差=0.89 mm | 姿态误差=0.00° | 最小余量=0.70 mm
+ur_active | differential | LEVER | 位置误差=0.93 mm | 姿态误差=0.00° | 最小余量=0.70 mm
+ur_active | differential | LEVER | 位置误差=3.70 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=5.06 mm | 姿态误差=0.00° | 最小余量=0.40 mm
+ur_active | differential | LEVER | 位置误差=4.89 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=4.20 mm | 姿态误差=0.00° | 最小余量=0.22 mm
+ur_active | differential | LEVER | 位置误差=4.09 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=3.56 mm | 姿态误差=0.00° | 最小余量=0.28 mm
+ur_active | differential | LEVER | 位置误差=3.31 mm | 姿态误差=0.00° | 最小余量=0.45 mm
+ur_active | differential | LEVER | 位置误差=3.08 mm | 姿态误差=0.00° | 最小余量=0.50 mm
+ur_active | differential | LEVER | 位置误差=2.71 mm | 姿态误差=0.00° | 最小余量=0.38 mm
+ur_active | differential | LEVER | 位置误差=2.17 mm | 姿态误差=0.00° | 最小余量=0.01 mm
+ur_active | differential | LEVER | 位置误差=1.51 mm | 姿态误差=0.00° | 最小余量=0.30 mm
+ur_active | differential | LEVER | 位置误差=0.72 mm | 姿态误差=0.00° | 最小余量=0.48 mm
+ur_active | differential | LEVER | 位置误差=0.72 mm | 姿态误差=0.00° | 最小余量=0.62 mm
+ur_active | differential | LEVER | 位置误差=6.58 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=9.63 mm | 姿态误差=0.00° | 最小余量=0.42 mm
+ur_active | differential | LEVER | 位置误差=8.08 mm | 姿态误差=0.00° | 最小余量=0.50 mm
+ur_active | differential | LEVER | 位置误差=6.79 mm | 姿态误差=0.00° | 最小余量=0.45 mm
+ur_active | differential | LEVER | 位置误差=6.38 mm | 姿态误差=0.00° | 最小余量=0.50 mm
+ur_active | differential | LEVER | 位置误差=5.78 mm | 姿态误差=0.00° | 最小余量=0.48 mm
+ur_active | differential | LEVER | 位置误差=4.84 mm | 姿态误差=0.00° | 最小余量=0.28 mm
+ur_active | differential | 位置误差=0.35 mm | 姿态误差=0.00° | 最小余量=1.34 mm
+ur_active | differential | 位置误差=0.03 mm | 姿态误差=0.00° | 最小余量=3.05 mm
+ur_active | differential | 位置误差=0.08 mm | 姿态误差=0.00° | 最小余量=3.27 mm
+ur_active | differential | LEVER | 位置误差=2.66 mm | 姿态误差=0.00° | 最小余量=0.48 mm
+ur_active | differential | LEVER | 位置误差=3.31 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=2.92 mm | 姿态误差=0.00° | 最小余量=0.50 mm
+ur_active | differential | LEVER | 位置误差=1.82 mm | 姿态误差=0.00° | 最小余量=0.50 mm
+ur_active | differential | LEVER | 位置误差=0.99 mm | 姿态误差=0.00° | 最小余量=0.64 mm
+ur_active | differential | LEVER | 位置误差=0.56 mm | 姿态误差=0.00° | 最小余量=0.80 mm
+ur_active | differential | LEVER | 位置误差=0.87 mm | 姿态误差=0.00° | 最小余量=0.69 mm
+ur_active | differential | LEVER | 位置误差=2.92 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=5.38 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=9.29 mm | 姿态误差=0.00° | 最小余量=0.83 mm
+ur_active | differential | LEVER | 位置误差=11.78 mm | 姿态误差=0.00° | 最小余量=0.74 mm
+ur_active | differential | LEVER | 位置误差=21.39 mm | 姿态误差=0.00° | 最小余量=0.57 mm
+ur_active | differential | LEVER | 位置误差=29.06 mm | 姿态误差=0.00° | 最小余量=0.68 mm
+ur_active | differential | LEVER | 位置误差=34.80 mm | 姿态误差=0.00° | 最小余量=0.74 mm
+ur_active | differential | LEVER | 位置误差=39.09 mm | 姿态误差=0.00° | 最小余量=0.78 mm
+ur_active | differential | 位置误差=40.81 mm | 姿态误差=0.00° | 最小余量=2.03 mm
+ur_active | differential | LEVER | 位置误差=41.75 mm | 姿态误差=0.00° | 最小余量=0.74 mm
+ur_active | differential | LEVER | 位置误差=37.77 mm | 姿态误差=0.00° | 最小余量=0.88 mm
+ur_active | differential | 位置误差=37.74 mm | 姿态误差=0.00° | 最小余量=2.74 mm
+ur_active | differential | 位置误差=35.32 mm | 姿态误差=0.00° | 最小余量=3.35 mm
+ur_active | differential | 位置误差=29.39 mm | 姿态误差=0.00° | 最小余量=1.46 mm
+ur_active | differential | 位置误差=33.78 mm | 姿态误差=0.00° | 最小余量=2.17 mm
+ur_active | differential | 位置误差=40.90 mm | 姿态误差=0.00° | 最小余量=2.84 mm
+ur_active | differential | 位置误差=17.74 mm | 姿态误差=0.00° | 最小余量=1.53 mm
+ur_active | differential | LEVER | 位置误差=27.87 mm | 姿态误差=0.00° | 最小余量=1.02 mm
+ur_active | differential | 位置误差=27.65 mm | 姿态误差=0.00° | 最小余量=1.15 mm
+ur_active | differential | 位置误差=27.40 mm | 姿态误差=0.00° | 最小余量=1.16 mm
+ur_active | differential | 位置误差=27.15 mm | 姿态误差=0.00° | 最小余量=1.17 mm
+mocap目标已重置到当前末端
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+mocap目标已重置到当前末端
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=1.18 mm
+ur_active | differential | 位置误差=0.10 mm | 姿态误差=0.02° | 最小余量=1.02 mm
+ur_active | differential | LEVER | 位置误差=0.09 mm | 姿态误差=0.22° | 最小余量=0.97 mm
+ur_active | differential | LEVER | 位置误差=0.09 mm | 姿态误差=0.00° | 最小余量=0.97 mm
+ur_active | differential | LEVER | 位置误差=0.27 mm | 姿态误差=0.30° | 最小余量=0.90 mm
+ur_active | differential | LEVER | 位置误差=0.26 mm | 姿态误差=0.00° | 最小余量=0.91 mm
+ur_active | differential | LEVER | 位置误差=0.22 mm | 姿态误差=0.00° | 最小余量=0.92 mm
+ur_active | differential | LEVER | 位置误差=0.20 mm | 姿态误差=0.00° | 最小余量=0.93 mm
+ur_active | differential | LEVER | 位置误差=0.17 mm | 姿态误差=0.00° | 最小余量=0.94 mm
+ur_active | differential | LEVER | 位置误差=0.15 mm | 姿态误差=0.00° | 最小余量=0.95 mm
+ur_active | differential | LEVER | 位置误差=0.13 mm | 姿态误差=0.00° | 最小余量=0.95 mm
+ur_active | differential | LEVER | 位置误差=0.11 mm | 姿态误差=0.00° | 最小余量=0.96 mm
+ur_active | differential | LEVER | 位置误差=0.10 mm | 姿态误差=0.00° | 最小余量=0.97 mm
+ur_active | differential | LEVER | 位置误差=0.08 mm | 姿态误差=0.00° | 最小余量=0.97 mm
+ur_active | differential | LEVER | 位置误差=0.07 mm | 姿态误差=0.00° | 最小余量=0.97 mm
+ur_active | differential | LEVER | 位置误差=0.06 mm | 姿态误差=0.00° | 最小余量=0.98 mm
+ur_active | differential | 位置误差=1.71 mm | 姿态误差=0.00° | 最小余量=1.31 mm
+ur_active | differential | LEVER | 位置误差=7.91 mm | 姿态误差=0.00° | 最小余量=0.44 mm
+ur_active | differential | LEVER | 位置误差=18.75 mm | 姿态误差=0.00° | 最小余量=0.68 mm
+ur_active | differential | 位置误差=4.57 mm | 姿态误差=0.00° | 最小余量=2.50 mm
+ur_active | differential | LEVER | 位置误差=10.73 mm | 姿态误差=0.00° | 最小余量=0.93 mm
+ur_active | differential | LEVER | 位置误差=21.91 mm | 姿态误差=0.00° | 最小余量=0.80 mm
+ur_active | differential | LEVER | 位置误差=24.70 mm | 姿态误差=0.00° | 最小余量=0.84 mm
+ur_active | differential | LEVER | 位置误差=26.94 mm | 姿态误差=0.00° | 最小余量=0.87 mm
+ur_active | differential | LEVER | 位置误差=28.67 mm | 姿态误差=0.00° | 最小余量=0.90 mm
+ur_active | differential | LEVER | 位置误差=29.95 mm | 姿态误差=0.00° | 最小余量=0.92 mm
+ur_active | differential | 位置误差=29.52 mm | 姿态误差=0.00° | 最小余量=4.69 mm
+ur_active | differential | LEVER | 位置误差=29.11 mm | 姿态误差=0.00° | 最小余量=0.86 mm
+ur_active | differential | LEVER | 位置误差=27.99 mm | 姿态误差=0.00° | 最小余量=0.89 mm
+ur_active | differential | LEVER | 位置误差=26.37 mm | 姿态误差=0.00° | 最小余量=0.87 mm
+ur_active | differential | 位置误差=26.10 mm | 姿态误差=0.00° | 最小余量=1.35 mm
+ur_active | differential | 位置误差=25.39 mm | 姿态误差=0.00° | 最小余量=1.50 mm
+ur_active | differential | 位置误差=24.57 mm | 姿态误差=0.00° | 最小余量=1.07 mm
+ur_active | differential | LEVER | 位置误差=24.74 mm | 姿态误差=0.00° | 最小余量=0.98 mm
+ur_active | differential | LEVER | 位置误差=27.03 mm | 姿态误差=0.00° | 最小余量=0.77 mm
+ur_active | differential | LEVER | 位置误差=31.30 mm | 姿态误差=0.00° | 最小余量=0.81 mm
+ur_active | differential | 位置误差=31.09 mm | 姿态误差=0.00° | 最小余量=5.05 mm
+ur_active | differential | LEVER | 位置误差=36.71 mm | 姿态误差=0.00° | 最小余量=0.48 mm
+ur_active | differential | LEVER | 位置误差=42.54 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | 位置误差=42.78 mm | 姿态误差=0.00° | 最小余量=1.78 mm
+ur_active | differential | LEVER | 位置误差=42.37 mm | 姿态误差=0.00° | 最小余量=0.85 mm
+ur_active | differential | LEVER | 位置误差=40.27 mm | 姿态误差=0.00° | 最小余量=0.88 mm
+ur_active | differential | LEVER | 位置误差=38.75 mm | 姿态误差=0.00° | 最小余量=0.91 mm
+ur_active | differential | LEVER | 位置误差=37.58 mm | 姿态误差=0.00° | 最小余量=0.93 mm
+机器人已恢复初始关节姿态
+mocap目标已重置到当前末端
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+机器人已恢复初始关节姿态
+mocap目标已重置到当前末端
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | 位置误差=0.00 mm | 姿态误差=0.00° | 最小余量=6.00 mm
+ur_active | differential | LEVER | 位置误差=2.74 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=5.93 mm | 姿态误差=0.00° | 最小余量=0.49 mm
+ur_active | differential | LEVER | 位置误差=4.25 mm | 姿态误差=0.00° | 最小余量=0.50 mm
+ur_active | differential | LEVER | 位置误差=3.27 mm | 姿态误差=0.00° | 最小余量=0.46 mm
+ur_active | differential | LEVER | 位置误差=3.30 mm | 姿态误差=0.00° | 最小余量=0.50 mm
+ur_active | differential | LEVER | 位置误差=3.24 mm | 姿态误差=0.00° | 最小余量=0.46 mm
+ur_active | differential | LEVER | 位置误差=8.00 mm | 姿态误差=0.00° | 最小余量=0.45 mm
+ur_active | differential | LEVER | 位置误差=15.63 mm | 姿态误差=0.00° | 最小余量=0.72 mm
+ur_active | differential | LEVER | 位置误差=20.14 mm | 姿态误差=0.00° | 最小余量=0.84 mm
+ur_active | differential | LEVER | 位置误差=22.97 mm | 姿态误差=0.00° | 最小余量=0.89 mm
+ur_active | differential | LEVER | 位置误差=24.88 mm | 姿态误差=0.00° | 最小余量=0.92 mm
+ur_active | differential | LEVER | 位置误差=26.33 mm | 姿态误差=0.00° | 最小余量=0.94 mm
+ur_active | differential | LEVER | 位置误差=27.43 mm | 姿态误差=0.00° | 最小余量=0.95 mm
+ur_active | differential | LEVER | 位置误差=28.22 mm | 姿态误差=0.00° | 最小余量=0.96 mm
+ur_active | differential | LEVER | 位置误差=28.87 mm | 姿态误差=0.00° | 最小余量=0.96 mm
+ur_active | differential | LEVER | 位置误差=29.42 mm | 姿态误差=0.00° | 最小余量=0.97 mm
+ur_active | differential | LEVER | 位置误差=29.85 mm | 姿态误差=0.00° | 最小余量=0.97 mm
+ur_active | differential | LEVER | 位置误差=30.18 mm | 姿态误差=0.00° | 最小余量=0.98 mm
+ur_active | differential | LEVER | 位置误差=30.45 mm | 姿态误差=0.00° | 最小余量=0.98 mm
+ur_active | differential | LEVER | 位置误差=30.66 mm | 姿态误差=0.00° | 最小余量=0.98 mm
+
+Script done on 2026-07-05 10:57:01+08:00 [COMMAND_EXIT_CODE="0"]
