@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>aubo_rcm_driver</name>
+  <version>0.3.0</version>
+  <description>ROS 2 Jazzy RCM aubo_rcm_driver</description>
+  <maintainer email="robotics@example.com">Surgical Robotics Team</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>surgical_rcm_runtime</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

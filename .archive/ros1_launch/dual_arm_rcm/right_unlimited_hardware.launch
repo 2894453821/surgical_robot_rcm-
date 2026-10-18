@@ -1,0 +1,41 @@
+<launch>
+  <arg name="aubo_ip" default="192.168.0.3" />
+  <arg name="aubo_port" default="30004" />
+  <!-- RTDE actual_q at 100 Hz; independent ServoJ RPC at 100 Hz. -->
+  <arg name="aubo_publish_rate" default="100.0" />
+  <arg name="servo_command_time" default="0.01" />
+  <!-- Spatial mapping lever arm, measured forward from the shaft top. -->
+  <arg name="rcm_reference_extension_m" default="0.10" />
+  <!-- Master translation ramp enabled; bounded RCM solve and joint lead remain. -->
+  <arg name="hardware_target_lead_scale" default="1.0" />
+  <arg name="hardware_target_ramp_enabled" default="true" />
+  <arg name="rcm_debug" default="true" />
+  <arg name="control_config" default="$(find dual_arm_rcm)/config/omega7_hardware_migration.json" />
+  <arg name="wait_timeout_s" default="600.0" />
+  <arg name="auto_return_max_speed_rad_s" default="0.03490658503988659" />
+  <arg name="auto_return_tolerance_rad" default="0.008726646259971648" />
+  <arg name="omega7_dhd_library"
+       default="/home/internuc/test/src/surgical_robot_master/lib/libdhd.so.3.14.0" />
+
+  <!-- Explicit real-motion entry: right arm only, bounded RCM algorithm. -->
+  <include file="$(find dual_arm_rcm)/launch/pose_gated_shadow.launch">
+    <arg name="aubo_ip" value="$(arg aubo_ip)" />
+    <arg name="aubo_port" value="$(arg aubo_port)" />
+    <arg name="aubo_publish_rate" value="$(arg aubo_publish_rate)" />
+    <arg name="servo_command_time" value="$(arg servo_command_time)" />
+    <arg name="rcm_reference_extension_m" value="$(arg rcm_reference_extension_m)" />
+    <arg name="hardware_target_lead_scale" value="$(arg hardware_target_lead_scale)" />
+    <arg name="hardware_target_ramp_enabled" value="$(arg hardware_target_ramp_enabled)" />
+    <arg name="preflight_only" value="false" />
+    <arg name="rcm_debug" value="$(arg rcm_debug)" />
+    <arg name="control_config" value="$(arg control_config)" />
+    <arg name="wait_timeout_s" value="$(arg wait_timeout_s)" />
+    <arg name="simulation_side" value="right" />
+    <arg name="hardware_motion_enabled" value="true" />
+    <arg name="auto_return_max_speed_rad_s"
+         value="$(arg auto_return_max_speed_rad_s)" />
+    <arg name="auto_return_tolerance_rad"
+         value="$(arg auto_return_tolerance_rad)" />
+    <arg name="omega7_dhd_library" value="$(arg omega7_dhd_library)" />
+  </include>
+</launch>

@@ -1,0 +1,6 @@
+[INFO] [1792251177.778019473] [aubo_i5_joint_reader]: AUBO servo RPC connected: robot=rob1
+[INFO] [1792251177.781249041] [aubo_i5_joint_reader]: AUBO pose_return RPC connected: robot=rob1
+[INFO] [1792251177.787188022] [aubo_i5_joint_reader]: AUBO minimal RCM driver started: RTDE:30010 100.0 Hz, Servo RPC:30004 100.0 Hz, t=0.010 s
+[WARN] [1792251189.731898932] [aubo_i5_joint_reader]: AUBO minimal RCM ServoJ enabled
+[ERROR] [1792251243.894130621] [aubo_i5_joint_reader]: AUBO driver fault: servo_command_rejected|code=2 | timing={"rtde_feedback_hz":99.7868700668224,"feedback_steady_timestamp_s":25248.032326863,"servo_interval_ms":3.653303,"command_sequence":4859,"last_servo_command_sequence":4859,"dropped_or_overwritten_command_count":9,"servo_rpc_ms":0.76765,"feedback_age_ms":5.970896,"command_age_ms":14.02199,"feedback_sequence":6609,"target_sequence":4859,"sent_target_sequence":4859,"target_lead_rad":0.00282365881284896,"fault_latched":true,"owner_mode":1,"pose_return_rpc_ms":1.583843,"active":false}
+[INFO] [1792251244.417029742] [rclcpp]: signal_handler(SIGINT/SIGTERM)

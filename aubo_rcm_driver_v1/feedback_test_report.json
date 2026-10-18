@@ -1,0 +1,395 @@
+{
+  "driver": "/home/internuc/test/surgical_rcm/.rcm_build/devel/lib/aubo_rcm_driver/aubo_rcm_driver_node",
+  "motion_enabled": false,
+  "duration_requested_s": 20,
+  "control_or_target_publishers_created": false,
+  "ros_graph": [
+    [
+      [
+        "/rosout",
+        [
+          "/new_driver_feedback_test",
+          "/aubo_i5_joint_reader"
+        ]
+      ],
+      [
+        "/rosout_agg",
+        [
+          "/rosout"
+        ]
+      ],
+      [
+        "/aubo_i5/joint_states",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ],
+      [
+        "/aubo_i5/servo_target",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ],
+      [
+        "/aubo_i5/connection_status",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ],
+      [
+        "/aubo_i5/control_status",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ],
+      [
+        "/aubo_i5/timing",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ]
+    ],
+    [
+      [
+        "/aubo_i5/joint_states",
+        [
+          "/new_driver_feedback_test"
+        ]
+      ],
+      [
+        "/aubo_i5/timing",
+        [
+          "/new_driver_feedback_test"
+        ]
+      ],
+      [
+        "/aubo_i5/control_status",
+        [
+          "/new_driver_feedback_test"
+        ]
+      ],
+      [
+        "/aubo_i5/connection_status",
+        [
+          "/new_driver_feedback_test"
+        ]
+      ],
+      [
+        "/rosout",
+        [
+          "/rosout"
+        ]
+      ],
+      [
+        "/aubo_i5/joint_target_command",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ],
+      [
+        "/aubo_i5/control_command",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ]
+    ],
+    [
+      [
+        "/new_driver_feedback_test/get_loggers",
+        [
+          "/new_driver_feedback_test"
+        ]
+      ],
+      [
+        "/new_driver_feedback_test/set_logger_level",
+        [
+          "/new_driver_feedback_test"
+        ]
+      ],
+      [
+        "/rosout/get_loggers",
+        [
+          "/rosout"
+        ]
+      ],
+      [
+        "/rosout/set_logger_level",
+        [
+          "/rosout"
+        ]
+      ],
+      [
+        "/aubo_i5_joint_reader/get_loggers",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ],
+      [
+        "/aubo_i5_joint_reader/set_logger_level",
+        [
+          "/aubo_i5_joint_reader"
+        ]
+      ]
+    ]
+  ],
+  "elapsed_s": 22.36256378199323,
+  "joint_samples": 989,
+  "observed_hz": 49.99902803002696,
+  "feedback_period_ms": {
+    "count": 988,
+    "mean": 20.000388795547167,
+    "min": 18.600939991301857,
+    "p95": 20.8500660082791,
+    "max": 21.466157006216235
+  },
+  "feedback_source_age_ms": {
+    "count": 989,
+    "mean": 1.5144258857431763,
+    "min": 0.9095880000000001,
+    "p95": 2.265824,
+    "max": 2.6981879999999996
+  },
+  "feedback_rpc_ms": {
+    "count": 19,
+    "mean": 1.0538811052631576,
+    "min": 0.870813,
+    "p95": 1.25342,
+    "max": 1.25342
+  },
+  "gaps_over_60ms": 0,
+  "statuses": [
+    "CONNECTED|minimal_v1|ip=192.168.0.3",
+    "INACTIVE|minimal_v1"
+  ],
+  "timing": [
+    {
+      "feedback_rpc_ms": 1.16688,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.24864,
+      "command_age_ms": -1,
+      "feedback_sequence": 51,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.11845,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.16678,
+      "command_age_ms": -1,
+      "feedback_sequence": 102,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 0.943957,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 0.981181,
+      "command_age_ms": -1,
+      "feedback_sequence": 153,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 0.922114,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 0.958027,
+      "command_age_ms": -1,
+      "feedback_sequence": 203,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.0249,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.06502,
+      "command_age_ms": -1,
+      "feedback_sequence": 254,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.10038,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.24852,
+      "command_age_ms": -1,
+      "feedback_sequence": 305,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.1922,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.34187,
+      "command_age_ms": -1,
+      "feedback_sequence": 355,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 0.97038,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.0352,
+      "command_age_ms": -1,
+      "feedback_sequence": 406,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 0.90442,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 0.933088,
+      "command_age_ms": -1,
+      "feedback_sequence": 457,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.18375,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.22385,
+      "command_age_ms": -1,
+      "feedback_sequence": 507,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.25342,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.29372,
+      "command_age_ms": -1,
+      "feedback_sequence": 557,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.18929,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.22769,
+      "command_age_ms": -1,
+      "feedback_sequence": 608,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.12077,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.15678,
+      "command_age_ms": -1,
+      "feedback_sequence": 659,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 0.873149,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 0.918582,
+      "command_age_ms": -1,
+      "feedback_sequence": 710,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.09516,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.26041,
+      "command_age_ms": -1,
+      "feedback_sequence": 760,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 0.870813,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 0.915126,
+      "command_age_ms": -1,
+      "feedback_sequence": 811,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 1.22019,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.25772,
+      "command_age_ms": -1,
+      "feedback_sequence": 862,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 0.904656,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 0.947297,
+      "command_age_ms": -1,
+      "feedback_sequence": 913,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    },
+    {
+      "feedback_rpc_ms": 0.968862,
+      "servo_rpc_ms": 0,
+      "feedback_age_ms": 1.01017,
+      "command_age_ms": -1,
+      "feedback_sequence": 963,
+      "target_sequence": 0,
+      "sent_target_sequence": 0,
+      "target_lead_rad": 0,
+      "fault_latched": false,
+      "active": false
+    }
+  ],
+  "feedback_test_passed": true
+}

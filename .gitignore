@@ -1,0 +1,7 @@
+.rcm_build/
+__pycache__/
+*.py[cod]
+Testing/
+
+.ros2_build/
+log/

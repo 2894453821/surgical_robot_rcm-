@@ -77,7 +77,10 @@ class Omega7Reader:
 
         self.sdk_root = Path(sdk_root).expanduser().resolve()
         self.dll_path = self.sdk_root / "bin" / "dhd64.dll"
-        if os.name != "nt":
+        library_override = os.environ.get("OMEGA7_DHD_LIBRARY", "").strip()
+        if library_override:
+            self.dll_path = Path(library_override).expanduser().resolve()
+        elif os.name != "nt":
             candidates = sorted(self.sdk_root.glob("lib/release/lin-*/libdhd.so*"))
             if not candidates:
                 raise Omega7Error(f"找不到 Linux libdhd.so：{self.sdk_root}")
@@ -91,7 +94,9 @@ class Omega7Reader:
         self._dll_directory_handle = None
 
         if not self.dll_path.is_file():
-            raise Omega7Error(f"找不到 DHD 动态库：{self.dll_path}")
+            raise Omega7Error(
+                f"找不到 DHD 动态库：{self.dll_path}；"
+                "请检查 OMEGA7_DHD_LIBRARY 或 SDK 路径")
 
         # Windows SDK 使用 __stdcall，因此必须使用 WinDLL 而不是 CDLL。
         if os.name == "nt":

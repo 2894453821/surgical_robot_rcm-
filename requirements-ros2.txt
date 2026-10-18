@@ -1,0 +1,10 @@
+# Ubuntu supplies numpy/scipy/yaml/tk; keep these wheels local to the workspace.
+mujoco==3.13.0
+glfw==2.11.0
+etils==1.14.0
+absl-py==2.5.1
+PyOpenGL==3.1.10
+fsspec==2026.9.0
+zipp==4.1.1
+typing_extensions==4.16.0
+importlib_resources==7.1.0

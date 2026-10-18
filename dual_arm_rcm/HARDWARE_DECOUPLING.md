@@ -1,9 +1,9 @@
-# 真机迁移：刚性杆 RCM 与连续体方向控制分开
+# 硬件边界：AUBO 刚性杆 RCM 与连续体执行器
 
-用户已确认 RCM 在刚性段。这是迁移设计方案，不是已经接通 AUBO / 倍福的真机控制程序。
-保留入口 `scripts/run_hardware_migration.py` 名为“真机迁移版本”，当前执行
-OMEGA7 输入 + MuJoCo 解耦 RCM 仿真，尚未接入 AUBO / 倍福从端硬件。
-该版本名用于标识后续迁移基线；现有无软件限幅配置不等同于真机控制配置。
+当前 AUBO 右臂的反馈、摆位门控、RCM ServoJ 和故障联动已经由
+`aubo_rcm_driver_v1/` 与 `dual_arm_rcm/` 接入。本文档只描述尚未接入的
+连续体/倍福执行器边界、标定要求和后续分工；它不是当前真机启动说明。
+当前入口、参数和测试以 [`dual_arm_rcm/README.md`](README.md) 为准。
 
 ## 适用条件和不能保证的事情
 

@@ -1,3 +1,12 @@
 {
-  "markdown.math.enabled": true
+  "markdown.math.enabled": true,
+  "ROS2.distro": "noetic",
+  "python.autoComplete.extraPaths": [
+    "/home/internuc/test/devel/lib/python3/dist-packages",
+    "/opt/ros/noetic/lib/python3/dist-packages"
+  ],
+  "python.analysis.extraPaths": [
+    "/home/internuc/test/devel/lib/python3/dist-packages",
+    "/opt/ros/noetic/lib/python3/dist-packages"
+  ]
 }

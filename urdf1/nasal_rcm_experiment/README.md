@@ -456,14 +456,9 @@ conda run -n python310 python scripts/interactive_mocap_constrained_ik.py \
   --constraint-mode safe
 ```
 
-只测试mocap本身，不加载机器人、IK和通道约束：
-
-```bash
-conda run -n python310 python scripts/test_mocap_interaction.py
-```
-
-黄色球是旋转原点，红/绿/蓝圆环分别控制绕局部x/y/z轴旋转，直轴用于显示
-当前坐标方向。该窗口使用自定义GLFW操作器：
+旧的独立 mocap 交互测试已从当前工作区清理；如果需要恢复该历史实验，请从
+`snapshots/urdf1_pre_paper_rcm_20260705.tar.gz` 取回。黄色球、红/绿/蓝圆环
+的交互说明仅适用于该历史实验，不属于当前 AUBO RCM 入口。
 
 - 点击红/绿/蓝圆环选中局部轴，圆环会高亮；沿圆环切向拖动执行严格单轴旋转；
 - `Shift + 左键` 平移mocap；

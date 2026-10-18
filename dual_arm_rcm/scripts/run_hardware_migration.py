@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""真机迁移版本：保留已确认的无软件限幅行为；从端目前仍为 MuJoCo。"""
+"""AUBO 右臂硬件入口的兼容包装；实际门控和 ServoJ 由 pose-gated runner 执行。"""
 from pathlib import Path
 from run_omega7_rcm import main
 

@@ -1,0 +1,29 @@
+<launch>
+  <arg name="aubo_ip" default="192.168.0.3" />
+  <arg name="aubo_port" default="30004" />
+  <arg name="motion_enabled" default="false" />
+  <arg name="feedback_rate" default="100.0" />
+  <arg name="servo_rate" default="100.0" />
+  <arg name="servo_command_time" default="0.01" />
+  <arg name="feedback_timeout" default="0.10" />
+  <arg name="command_timeout" default="0.08" />
+  <arg name="max_target_lead_rad" default="0.025" />
+  <arg name="rpc_timeout_ms" default="100" />
+
+  <node pkg="aubo_rcm_driver"
+        type="aubo_rcm_driver_node"
+        name="aubo_i5_joint_reader"
+        output="screen"
+        required="true">
+    <param name="robot_ip" value="$(arg aubo_ip)" />
+    <param name="robot_port" value="$(arg aubo_port)" />
+    <param name="motion_enabled" value="$(arg motion_enabled)" />
+    <param name="feedback_rate" value="$(arg feedback_rate)" />
+    <param name="servo_rate" value="$(arg servo_rate)" />
+    <param name="servo_command_time" value="$(arg servo_command_time)" />
+    <param name="feedback_timeout" value="$(arg feedback_timeout)" />
+    <param name="command_timeout" value="$(arg command_timeout)" />
+    <param name="max_target_lead_rad" value="$(arg max_target_lead_rad)" />
+    <param name="rpc_timeout_ms" value="$(arg rpc_timeout_ms)" />
+  </node>
+</launch>

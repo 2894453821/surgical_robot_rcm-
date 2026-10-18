@@ -364,7 +364,8 @@
       <geom class="collision" mesh="base_link_collision" />
       <body name="right_shoulder_link" pos="0 0 0.0435">
         <inertial pos="-4.18504e-07 -0.00538388 0.0698852" quat="0.997139 0.0755851 0 0" mass="3.99774" diaginertia="0.010612 0.0103292 0.00776575" />
-        <joint name="right_j1" pos="0 0 0" axis="0 0 1" range="-6.28319 6.28319" damping="8" />
+        <!-- Match the physical AUBO shoulder zero so qpos can be copied directly. -->
+        <joint name="right_j1" pos="0 0 0" axis="0 0 1" ref="1.5707963267948966" range="-6.28319 6.28319" damping="8" />
         <geom class="visual" pos="0 0 -0.0435" quat="1 0 0 0" material="Opaque(63,63,63)" mesh="shoulder_link_0" />
         <geom class="visual" pos="0 0 -0.0435" quat="1 0 0 0" material="Opaque(232,133,0)" mesh="shoulder_link_1" />
         <geom class="collision" pos="0 0 -0.0435" mesh="shoulder_link_collision" />
@@ -398,7 +399,8 @@
                 <geom class="collision" pos="0 0.1215 -0.96656" quat="1 0 0 0" mesh="wrist_2_link_collision" />
                 <body name="right_wrist_3_link" pos="0 -0.06056 0.042">
                   <inertial pos="4.15409e-09 -0.0185535 0.000352259" quat="0.707088 -0.00519777 0.00519777 0.707088" mass="0.192478" diaginertia="0.000169015 0.000104 0.000100985" />
-                  <joint name="right_j6" pos="0 0 0" axis="0 -1 0" range="-6.28319 6.28319" damping="8" />
+                  <!-- Match the physical AUBO wrist3 zero so qpos can be copied directly. -->
+                  <joint name="right_j6" pos="0 0 0" axis="0 -1 0" ref="-1.5707963267948966" range="-6.28319 6.28319" damping="8" />
                   <geom class="visual" pos="0 0.18206 -1.00856" quat="1 0 0 0" material="Opaque(229,234,237)" mesh="wrist_3_link_0" />
                   <geom class="visual" pos="0 0.18206 -1.00856" quat="1 0 0 0" material="Opaque(63,63,63)" mesh="wrist_3_link_1" />
                   <geom class="visual" pos="0 0.18206 -1.00856" quat="1 0 0 0" material="Opaque(63,63,63)" mesh="wrist_3_link_2" />

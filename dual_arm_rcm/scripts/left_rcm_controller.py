@@ -45,10 +45,15 @@ ACTUATORS = (
 
 # Each command is an incremental position target, not a velocity sent directly
 # to hardware.  Values correspond to a 100 Hz controller update.
+
+
 STEP_LIMITS = np.array([
-    0.006, 0.006, 0.006, 0.008, 0.008, 0.008,
+    0.006, 0.008, 0.006, 0.008, 0.008, 0.008,
     0.00045, 0.008, 0.012, 0.012, 0.012, 0.012,
 ])
+
+
+
 MU_STEP_LIMIT = 0.035
 MAX_RCM_CORRECTION_STEP_M = 0.00030
 RCM_RECOVERY_THRESHOLD_M = 0.00030
@@ -142,6 +147,7 @@ class LeftRCMController:
         data: mujoco.MjData,
         left_config: dict,
         controller_mode: str = "coordinated",
+        side: str = "left",
     ) -> None:
         if controller_mode not in CONTROLLER_MODES:
             raise ValueError(
@@ -150,6 +156,9 @@ class LeftRCMController:
             )
         self.model = model
         self.data = data
+        if side not in ("left", "right"):
+            raise ValueError("side must be left or right")
+        self.side = side
         self.controller_mode = controller_mode
         self.allocation_weights = REDUNDANCY_WEIGHTS.copy()
         self.allocation_smoothing = 0.0
@@ -161,19 +170,23 @@ class LeftRCMController:
         self.mu = float(left_config["shaft_interpolation_mu"])
         self.tolerance_m = 0.0002
 
+        joint_names = tuple(
+            name.replace("left_", f"{side}_") for name in INDEPENDENT_JOINTS)
+        actuator_names = tuple(
+            name.replace("left_", f"{side}_") for name in ACTUATORS)
         self.joint_ids = np.array([
             object_id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
-            for name in INDEPENDENT_JOINTS
+            for name in joint_names
         ])
         self.qpos_addresses = model.jnt_qposadr[self.joint_ids].copy()
         self.dof_addresses = model.jnt_dofadr[self.joint_ids].copy()
         self.actuator_ids = np.array([
             object_id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, name)
-            for name in ACTUATORS
+            for name in actuator_names
         ])
 
         self.tip_id = object_id(
-            model, mujoco.mjtObj.mjOBJ_SITE, "left_ee_ee_site"
+            model, mujoco.mjtObj.mjOBJ_SITE, f"{side}_ee_ee_site"
         )
         self.bottom_id = object_id(
             model,
@@ -193,7 +206,7 @@ class LeftRCMController:
         for column, (_, indices) in enumerate(BENDING_GROUPS, start=8):
             for index in indices[1:]:
                 follower_id = object_id(
-                    model, mujoco.mjtObj.mjOBJ_JOINT, f"left_ee_sg{index}"
+                    model, mujoco.mjtObj.mjOBJ_JOINT, f"{side}_ee_sg{index}"
                 )
                 self.velocity_map[model.jnt_dofadr[follower_id], column] = 1.0
 

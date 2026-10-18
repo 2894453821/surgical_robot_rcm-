@@ -1,0 +1,78 @@
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, EmitEvent
+from launch.events import Shutdown
+from launch.conditions import IfCondition
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+from launch_ros.substitutions import FindPackageShare
+
+
+def generate_launch_description():
+    return LaunchDescription([
+        DeclareLaunchArgument('start_aubo_reader', default_value='true'),
+        DeclareLaunchArgument('aubo_ip', default_value='192.168.0.3'),
+        DeclareLaunchArgument('aubo_port', default_value='30004'),
+        DeclareLaunchArgument('preflight_only', default_value='false'),
+        DeclareLaunchArgument('rcm_debug', default_value='true'),
+        DeclareLaunchArgument('control_config', default_value=[FindPackageShare('dual_arm_rcm'), '/config/omega7_hardware_migration.json']),
+        DeclareLaunchArgument('wait_timeout_s', default_value='600.0'),
+        DeclareLaunchArgument('simulation_side', default_value='right'),
+        DeclareLaunchArgument('hardware_motion_enabled', default_value='false'),
+        DeclareLaunchArgument('aubo_publish_rate', default_value='100.0'),
+        DeclareLaunchArgument('servo_command_time', default_value='0.01'),
+        DeclareLaunchArgument('rcm_reference_extension_m', default_value='0.10'),
+        DeclareLaunchArgument('hardware_target_lead_scale', default_value='1.0'),
+        DeclareLaunchArgument('hardware_target_ramp_enabled', default_value='true'),
+        DeclareLaunchArgument('auto_return_max_speed_rad_s', default_value='0.03490658503988659'),
+        DeclareLaunchArgument('auto_return_tolerance_rad', default_value='0.008726646259971648'),
+        DeclareLaunchArgument('omega7_dhd_library', default_value='/home/internuc/test/src/surgical_robot_master/lib/libdhd.so.3.14.0'),
+        Node(package='aubo_rcm_driver',
+             executable='aubo_rcm_driver_node',
+             name='aubo_i5_joint_reader',
+             output='screen',
+             condition=IfCondition(LaunchConfiguration('start_aubo_reader')),
+             parameters=[{'robot_ip': ParameterValue(LaunchConfiguration('aubo_ip'), value_type=str),
+                  'robot_port': ParameterValue(LaunchConfiguration('aubo_port'), value_type=int),
+                  'motion_enabled': ParameterValue(LaunchConfiguration('hardware_motion_enabled'), value_type=bool),
+                  'feedback_rate': ParameterValue(LaunchConfiguration('aubo_publish_rate'), value_type=float),
+                  'servo_rate': ParameterValue(100.0, value_type=float),
+                  'servo_command_time': ParameterValue(LaunchConfiguration('servo_command_time'), value_type=float),
+                  'feedback_timeout': ParameterValue(0.1, value_type=float),
+                  'command_timeout': ParameterValue(0.08, value_type=float),
+                  'max_target_lead_rad': ParameterValue(0.05, value_type=float),
+                  'rpc_timeout_ms': ParameterValue(100, value_type=int),
+                  'rcm_speed_limit_enabled': ParameterValue(False, value_type=bool),
+                  'pose_return_supported': ParameterValue(True, value_type=bool),
+                  'pose_return_max_speed': ParameterValue(LaunchConfiguration('auto_return_max_speed_rad_s'), value_type=float),
+                  'pose_return_tolerance': ParameterValue(LaunchConfiguration('auto_return_tolerance_rad'), value_type=float),
+                  'pose_return_stable_time': ParameterValue(0.5, value_type=float),
+                  'pose_return_timeout': ParameterValue(120.0, value_type=float)}],
+             on_exit=[EmitEvent(event=Shutdown(reason='Required RCM node exited'))]),
+        Node(package='dual_arm_rcm',
+             executable='rcm_state_viewer.py',
+             name='rcm_state_viewer',
+             output='screen',
+             condition=IfCondition(LaunchConfiguration('hardware_motion_enabled')),
+             parameters=[{}]),
+        Node(package='dual_arm_rcm',
+             executable='run_pose_gated_rcm.py',
+             name='pose_gated_rcm',
+             output='screen',
+             parameters=[[FindPackageShare('dual_arm_rcm'), '/config/pose_gate.yaml'], {'preflight_only': ParameterValue(LaunchConfiguration('preflight_only'), value_type=bool),
+                  'rcm_debug': ParameterValue(LaunchConfiguration('rcm_debug'), value_type=bool),
+                  'control_config': ParameterValue(LaunchConfiguration('control_config'), value_type=str),
+                  'wait_timeout_s': ParameterValue(LaunchConfiguration('wait_timeout_s'), value_type=float),
+                  'simulation_side': ParameterValue(LaunchConfiguration('simulation_side'), value_type=str),
+                  'hardware_motion_enabled': ParameterValue(LaunchConfiguration('hardware_motion_enabled'), value_type=bool),
+                  'driver_pose_return_supported': ParameterValue(True, value_type=bool),
+                  'driver_rcm_speed_limit_supported': ParameterValue(False, value_type=bool),
+                  'rcm_reference_extension_m': ParameterValue(LaunchConfiguration('rcm_reference_extension_m'), value_type=float),
+                  'hardware_target_lead_scale': ParameterValue(LaunchConfiguration('hardware_target_lead_scale'), value_type=float),
+                  'hardware_target_ramp_enabled': ParameterValue(LaunchConfiguration('hardware_target_ramp_enabled'), value_type=bool),
+                  'auto_return_max_speed_rad_s': ParameterValue(LaunchConfiguration('auto_return_max_speed_rad_s'), value_type=float),
+                  'auto_return_tolerance_rad': ParameterValue(LaunchConfiguration('auto_return_tolerance_rad'), value_type=float)}],
+             additional_env={'OMEGA7_DHD_LIBRARY': LaunchConfiguration('omega7_dhd_library')},
+             on_exit=[EmitEvent(event=Shutdown(reason='Required RCM node exited'))]),
+    ])

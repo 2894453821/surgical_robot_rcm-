@@ -1,0 +1,106 @@
+test_fast_reversal_respects_step_change_and_settles (test_continuous_tracking.ContinuousTrackingTest.test_fast_reversal_respects_step_change_and_settles) ... ok
+test_hardware_defaults_disable_both_automatic_latches (test_continuous_tracking.ContinuousTrackingTest.test_hardware_defaults_disable_both_automatic_latches) ... ok
+test_release_pause_and_invalid_input_require_reengagement (test_continuous_tracking.ContinuousTrackingTest.test_release_pause_and_invalid_input_require_reengagement) ... ok
+test_slow_motion_and_slow_restart_never_latch (test_continuous_tracking.ContinuousTrackingTest.test_slow_motion_and_slow_restart_never_latch) ... ok
+test_small_reversal_has_no_forced_neutral_tick (test_continuous_tracking.ContinuousTrackingTest.test_small_reversal_has_no_forced_neutral_tick) ... ok
+test_stop_switch_rejects_non_boolean (test_continuous_tracking.ContinuousTrackingTest.test_stop_switch_rejects_non_boolean) ... ok
+test_100hz_upper_loop_solves_once_per_50hz_feedback_and_releases_immediately (test_feedback_pacing.FeedbackPacingTest.test_100hz_upper_loop_solves_once_per_50hz_feedback_and_releases_immediately) ... ok
+test_callback_processing_delay_cannot_refresh_source_age (test_feedback_pacing.FeedbackPacingTest.test_callback_processing_delay_cannot_refresh_source_age) ... ok
+test_duplicate_sequence_never_refreshes_age_and_wrap_is_new (test_feedback_pacing.FeedbackPacingTest.test_duplicate_sequence_never_refreshes_age_and_wrap_is_new) ... ok
+test_feedback_age_accepts_72ms_and_99ms_but_rejects_101ms (test_feedback_pacing.FeedbackPacingTest.test_feedback_age_accepts_72ms_and_99ms_but_rejects_101ms) ... ok
+test_source_age_and_reordered_feedback_cannot_refresh_watchdog (test_feedback_pacing.FeedbackPacingTest.test_source_age_and_reordered_feedback_cannot_refresh_watchdog) ... ok
+test_stale_callback_diagnostic_does_not_replace_valid_feedback (test_feedback_pacing.FeedbackPacingTest.test_stale_callback_diagnostic_does_not_replace_valid_feedback) ... ok
+test_abort_log_uses_configured_threshold (test_hardware_health.HardwareHealthTest.test_abort_log_uses_configured_threshold) ... ok
+test_feedback_age_fails_closed (test_hardware_health.HardwareHealthTest.test_feedback_age_fails_closed) ... ok
+test_no_publish_after_post_mapping_health_failure (test_hardware_health.HardwareHealthTest.test_no_publish_after_post_mapping_health_failure) ... ok
+test_protective_close_requests_driver_fault_latch_once (test_hardware_health.HardwareHealthTest.test_protective_close_requests_driver_fault_latch_once) ... ok
+test_rcm_abort_is_separate_from_recovery (test_hardware_health.HardwareHealthTest.test_rcm_abort_is_separate_from_recovery) ... ok
+test_blocked_observer_does_not_block_control (test_hardware_runtime.HardwareRuntimeTest.test_blocked_observer_does_not_block_control) ... ok
+test_command_trace_preserves_wire_stamp_and_physical_coordinates (test_hardware_runtime.HardwareRuntimeTest.test_command_trace_preserves_wire_stamp_and_physical_coordinates) ... ok
+test_control_runs_without_viewer_and_latches_hold (test_hardware_runtime.HardwareRuntimeTest.test_control_runs_without_viewer_and_latches_hold) ... ok
+test_driver_timing_recorded_once_per_update (test_hardware_runtime.HardwareRuntimeTest.test_driver_timing_recorded_once_per_update) ... ok
+test_measured_kinematics_converges_without_physics (test_hardware_runtime.HardwareRuntimeTest.test_measured_kinematics_converges_without_physics) ... ok
+test_source_guard_allows_observers_but_rejects_second_writer (test_hardware_runtime.HardwareRuntimeTest.test_source_guard_allows_observers_but_rejects_second_writer) ... ok
+test_stale_feedback_fails_before_target_generation (test_hardware_runtime.HardwareRuntimeTest.test_stale_feedback_fails_before_target_generation) ... ok
+test_trace_retains_servo_snapshot_from_control_cycle (test_hardware_runtime.HardwareRuntimeTest.test_trace_retains_servo_snapshot_from_control_cycle) ... ok
+test_default_and_small_signal_are_unchanged (test_hardware_target_lead.HardwareTargetLeadTest.test_default_and_small_signal_are_unchanged) ... ok
+test_driver_speed_guard_runs_before_setup (test_hardware_target_lead.HardwareTargetLeadTest.test_driver_speed_guard_runs_before_setup) ... ok
+test_lagged_plant_tracking_improves_without_changing_slew (test_hardware_target_lead.HardwareTargetLeadTest.test_lagged_plant_tracking_improves_without_changing_slew) ... FAIL
+test_larger_arm_lead_remains_bounded_and_virtual_limits_unchanged (test_hardware_target_lead.HardwareTargetLeadTest.test_larger_arm_lead_remains_bounded_and_virtual_limits_unchanged) ... ok
+test_original_response_is_selectable (test_hardware_target_lead.HardwareTargetLeadTest.test_original_response_is_selectable) ... ok
+test_rcm_slowdown_and_recovery_are_unchanged (test_hardware_target_lead.HardwareTargetLeadTest.test_rcm_slowdown_and_recovery_are_unchanged) ... FAIL
+test_reference_progress_preserves_joint_bounds (test_hardware_target_lead.HardwareTargetLeadTest.test_reference_progress_preserves_joint_bounds) ... FAIL
+test_rejects_invalid_and_unbounded_settings (test_hardware_target_lead.HardwareTargetLeadTest.test_rejects_invalid_and_unbounded_settings) ... ok
+test_unramped_hardware_accepts_existing_driver_without_widening_lead (test_hardware_target_lead.HardwareTargetLeadTest.test_unramped_hardware_accepts_existing_driver_without_widening_lead) ... ok
+test_unramped_master_retains_workspace_and_release_behavior (test_hardware_target_lead.HardwareTargetLeadTest.test_unramped_master_retains_workspace_and_release_behavior) ... FAIL
+test_competing_writer_rejected_before_any_command (test_hold_current.HoldCurrentTest.test_competing_writer_rejected_before_any_command) ... ok
+test_holds_fixed_pose_even_when_feedback_changes (test_hold_current.HoldCurrentTest.test_holds_fixed_pose_even_when_feedback_changes) ... ok
+test_experiments_control_feedback_and_retain_virtual_evolution (test_jitter_replay.ReplayTest.test_experiments_control_feedback_and_retain_virtual_evolution) ... ok
+test_file_order_and_duplicate_frames_are_rejected (test_jitter_replay.ReplayTest.test_file_order_and_duplicate_frames_are_rejected) ... ok
+test_missing_predecessor_rejected_but_explicit_snapshot_accepted (test_jitter_replay.ReplayTest.test_missing_predecessor_rejected_but_explicit_snapshot_accepted) ... ok
+test_no_connection_needed_for_full_replay (test_jitter_replay.ReplayTest.test_no_connection_needed_for_full_replay) ... ok
+test_old_trace_uses_previous_post_state (test_jitter_replay.ReplayTest.test_old_trace_uses_previous_post_state) ... ok
+test_reproduction_and_independent_virtual_rollout (test_jitter_replay.ReplayTest.test_reproduction_and_independent_virtual_rollout) ... ok
+test_extra_condition_resets_gate (test_pose_gate.PoseGateTest.test_extra_condition_resets_gate) ... ok
+test_requires_continuous_stability (test_pose_gate.PoseGateTest.test_requires_continuous_stability) ... ok
+test_wraps_equivalent_joint_angles (test_pose_gate.PoseGateTest.test_wraps_equivalent_joint_angles) ... ok
+test_clutch_release_leaves_hold_and_latches_measured_pose (test_stationary_hold.StationaryHoldTest.test_clutch_release_leaves_hold_and_latches_measured_pose) ... ok
+test_continuous_loop_keeps_solving_when_master_is_quiet (test_stationary_hold.StationaryHoldTest.test_continuous_loop_keeps_solving_when_master_is_quiet) ... ok
+test_drift_fails_closed_and_release_resets (test_stationary_hold.StationaryHoldTest.test_drift_fails_closed_and_release_resets) ... ok
+test_health_checks_still_stop_publication_during_hold (test_stationary_hold.StationaryHoldTest.test_health_checks_still_stop_publication_during_hold) ... ok
+test_invalid_configuration_rejected (test_stationary_hold.StationaryHoldTest.test_invalid_configuration_rejected) ... ok
+test_large_intent_resumes_without_being_classed_as_robot_drift (test_stationary_hold.StationaryHoldTest.test_large_intent_resumes_without_being_classed_as_robot_drift) ... ok
+test_no_hold_before_convergence_or_without_new_feedback (test_stationary_hold.StationaryHoldTest.test_no_hold_before_convergence_or_without_new_feedback) ... ok
+test_noise_is_held_but_cumulative_slow_motion_resumes (test_stationary_hold.StationaryHoldTest.test_noise_is_held_but_cumulative_slow_motion_resumes) ... ok
+test_real_loop_freezes_commands_and_insertion_but_not_wrist_then_resumes (test_stationary_hold.StationaryHoldTest.test_real_loop_freezes_commands_and_insertion_but_not_wrist_then_resumes) ... ok
+test_logging_compatibility_is_applied_before_ros_init (test_viewer_startup.ViewerStartupTest.test_logging_compatibility_is_applied_before_ros_init) ... ok
+
+======================================================================
+FAIL: test_lagged_plant_tracking_improves_without_changing_slew (test_hardware_target_lead.HardwareTargetLeadTest.test_lagged_plant_tracking_improves_without_changing_slew)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/internuc/test/surgical_rcm/dual_arm_rcm/tests/test_hardware_target_lead.py", line 172, in test_lagged_plant_tracking_improves_without_changing_slew
+    self.assertLess(errors[1], .8 * errors[0])
+AssertionError: np.float64(0.0002393537440658297) not less than np.float64(0.0001914829952526638)
+
+======================================================================
+FAIL: test_rcm_slowdown_and_recovery_are_unchanged (test_hardware_target_lead.HardwareTargetLeadTest.test_rcm_slowdown_and_recovery_are_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/internuc/test/surgical_rcm/dual_arm_rcm/tests/test_hardware_target_lead.py", line 77, in test_rcm_slowdown_and_recovery_are_unchanged
+    self.assertAlmostEqual(controller.hardware_limit_status["rcm_slowdown"], expected, places=8)
+AssertionError: 1.0 != 0.5 within 8 places (0.5 difference)
+
+======================================================================
+FAIL: test_reference_progress_preserves_joint_bounds (test_hardware_target_lead.HardwareTargetLeadTest.test_reference_progress_preserves_joint_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/internuc/test/surgical_rcm/dual_arm_rcm/tests/test_hardware_target_lead.py", line 116, in test_reference_progress_preserves_joint_bounds
+    self.assertEqual(controller.maximum_reference_step_m, .0007)
+AssertionError: 0.0014 != 0.0007
+
+======================================================================
+FAIL: test_unramped_master_retains_workspace_and_release_behavior (test_hardware_target_lead.HardwareTargetLeadTest.test_unramped_master_retains_workspace_and_release_behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/internuc/test/surgical_rcm/dual_arm_rcm/tests/test_hardware_target_lead.py", line 190, in test_unramped_master_retains_workspace_and_release_behavior
+    np.testing.assert_allclose(targets.position, targets.requested_position, atol=1e-12)
+  File "/home/internuc/miniconda3/envs/surgical_robot/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/home/internuc/miniconda3/envs/surgical_robot/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-12
+
+Mismatched elements: 1 / 3 (33.3%)
+Mismatch at index:
+ [1]: 0.7750291156015832 (ACTUAL), 0.7774291156015831 (DESIRED)
+Max absolute difference among violations: 0.0024
+Max relative difference among violations: 0.0030871
+ ACTUAL: array([0.304281, 0.775029, 0.825803])
+ DESIRED: array([0.304281, 0.777429, 0.825803])
+
+----------------------------------------------------------------------
+Ran 56 tests in 5.654s
+
+FAILED (failures=4)

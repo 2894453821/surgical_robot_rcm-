@@ -1,0 +1,81 @@
+<launch>
+  <arg name="start_aubo_reader" default="true" />
+  <arg name="aubo_ip" default="192.168.0.3" />
+  <arg name="aubo_port" default="30004" />
+  <arg name="preflight_only" default="false" />
+  <arg name="rcm_debug" default="true" />
+  <arg name="control_config" default="$(find dual_arm_rcm)/config/omega7_hardware_migration.json" />
+  <arg name="wait_timeout_s" default="600.0" />
+  <arg name="simulation_side" default="right" />
+  <arg name="hardware_motion_enabled" default="false" />
+  <arg name="aubo_publish_rate" default="100.0" />
+  <arg name="servo_command_time" default="0.01" />
+  <arg name="rcm_reference_extension_m" default="0.10" />
+  <arg name="hardware_target_lead_scale" default="1.0" />
+  <arg name="hardware_target_ramp_enabled" default="true" />
+  <arg name="auto_return_max_speed_rad_s" default="0.03490658503988659" />
+  <arg name="auto_return_tolerance_rad" default="0.008726646259971648" />
+  <arg name="omega7_dhd_library"
+       default="/home/internuc/test/src/surgical_robot_master/lib/libdhd.so.3.14.0" />
+
+  <!-- Hardware entry explicitly permits motion; shadow default remains read-only. -->
+  <node if="$(arg start_aubo_reader)"
+        pkg="aubo_rcm_driver"
+        type="aubo_rcm_driver_node"
+        name="aubo_i5_joint_reader"
+        required="true"
+        output="screen">
+    <param name="robot_ip" value="$(arg aubo_ip)" />
+    <param name="robot_port" value="$(arg aubo_port)" />
+    <param name="motion_enabled" value="$(arg hardware_motion_enabled)" />
+    <param name="feedback_rate" value="$(arg aubo_publish_rate)" />
+    <param name="servo_rate" value="100.0" />
+    <param name="servo_command_time" value="$(arg servo_command_time)" />
+    <param name="feedback_timeout" value="0.10" />
+    <param name="command_timeout" value="0.08" />
+    <param name="max_target_lead_rad" value="0.025" />
+    <param name="rpc_timeout_ms" value="100" />
+    <param name="rcm_speed_limit_enabled" value="false" />
+    <param name="pose_return_supported" value="true" />
+    <param name="pose_return_max_speed" value="$(arg auto_return_max_speed_rad_s)" />
+    <param name="pose_return_tolerance" value="$(arg auto_return_tolerance_rad)" />
+    <param name="pose_return_stable_time" value="0.5" />
+    <param name="pose_return_timeout" value="120.0" />
+  </node>
+
+  <!-- Optional observer: window close/crash never shuts down hardware control. -->
+  <node if="$(arg hardware_motion_enabled)" pkg="dual_arm_rcm"
+        type="rcm_state_viewer.py" name="rcm_state_viewer" output="screen">
+    <env name="LD_PRELOAD" value="/usr/lib/x86_64-linux-gnu/libGLEW.so" />
+  </node>
+
+  <node pkg="dual_arm_rcm"
+        type="run_pose_gated_rcm.py"
+        name="pose_gated_rcm"
+        output="screen"
+        required="true">
+    <!-- Conda's Tk lacks Xft/fontconfig and cannot render CJK glyphs. Keep the
+         Conda Python/MuJoCo runtime, but load Ubuntu's ABI-compatible Tk 8.6. -->
+    <env name="LD_PRELOAD"
+         value="/lib/x86_64-linux-gnu/libtcl8.6.so:/lib/x86_64-linux-gnu/libtk8.6.so:/usr/lib/x86_64-linux-gnu/libGLEW.so" />
+    <env name="TCL_LIBRARY" value="/usr/share/tcltk/tcl8.6" />
+    <env name="TK_LIBRARY" value="/usr/share/tcltk/tk8.6" />
+    <env name="OMEGA7_DHD_LIBRARY" value="$(arg omega7_dhd_library)" />
+    <rosparam command="load" file="$(find dual_arm_rcm)/config/pose_gate.yaml" />
+    <param name="preflight_only" value="$(arg preflight_only)" />
+    <param name="rcm_debug" value="$(arg rcm_debug)" />
+    <param name="control_config" value="$(arg control_config)" />
+    <param name="wait_timeout_s" value="$(arg wait_timeout_s)" />
+    <param name="simulation_side" value="$(arg simulation_side)" />
+    <param name="hardware_motion_enabled" value="$(arg hardware_motion_enabled)" />
+    <param name="driver_pose_return_supported" value="true" />
+    <param name="driver_rcm_speed_limit_supported" value="false" />
+    <param name="rcm_reference_extension_m" value="$(arg rcm_reference_extension_m)" />
+    <param name="hardware_target_lead_scale" value="$(arg hardware_target_lead_scale)" />
+    <param name="hardware_target_ramp_enabled" value="$(arg hardware_target_ramp_enabled)" />
+    <param name="auto_return_max_speed_rad_s"
+           value="$(arg auto_return_max_speed_rad_s)" />
+    <param name="auto_return_tolerance_rad"
+           value="$(arg auto_return_tolerance_rad)" />
+  </node>
+</launch>

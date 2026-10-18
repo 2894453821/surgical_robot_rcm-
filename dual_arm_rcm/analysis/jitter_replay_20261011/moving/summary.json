@@ -1,0 +1,329 @@
+{
+  "validation": {
+    "rows": 1743,
+    "skipped": [],
+    "arm_max_abs_error_rad": 0.0,
+    "arm_p95_abs_error_rad": 0.0,
+    "insertion_max_abs_error_m": 0.0,
+    "repeated_input_max_difference": 0.0,
+    "matched": true,
+    "sequential_window_max_abs_error_rad": 5.717648576819556e-15
+  },
+  "window": {
+    "start": 1000,
+    "stop_exclusive": 1350,
+    "first_sequence": 1001,
+    "last_sequence": 1350,
+    "duration_s": 4.98571999700016,
+    "target_axis_peak_to_peak_mm": [
+      4.836413971889941,
+      1.4277401504503295,
+      10.237776196240556
+    ]
+  },
+  "metrics": {
+    "fixed_all": {
+      "peak_to_peak_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rms_step_rad": 0.0,
+      "reversals_per_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "line_peak_to_peak_mm": 0.0,
+      "alpha_min": 0.8431666465788926,
+      "cartesian_factor_min": 0.5946169998989844
+    },
+    "fixed_arm": {
+      "peak_to_peak_rad": [
+        0.002408572285715671,
+        0.0008232462898228876,
+        0.0001351607826798329,
+        0.0003134195982721355,
+        0.0,
+        0.0028145176440390607
+      ],
+      "rms_step_rad": 7.391539506260183e-06,
+      "reversals_per_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "line_peak_to_peak_mm": 2.743501300093751,
+      "alpha_min": 0.7136785283910277,
+      "cartesian_factor_min": 0.567004988835486
+    },
+    "fixed_target": {
+      "peak_to_peak_rad": [
+        0.011196625365871071,
+        0.035936875553737924,
+        0.0731138106322502,
+        0.06174835813822488,
+        0.030862875022540592,
+        0.07716223435856584
+      ],
+      "rms_step_rad": 0.000309561091827409,
+      "reversals_per_joint": [
+        17,
+        43,
+        17,
+        26,
+        40,
+        9
+      ],
+      "line_peak_to_peak_mm": 1.3645266218869772,
+      "alpha_min": 0.3961422956215572,
+      "cartesian_factor_min": 0.12933207305288003
+    },
+    "both": {
+      "peak_to_peak_rad": [
+        0.013130819964061402,
+        0.03535210854205145,
+        0.07789371209251095,
+        0.06620524675975625,
+        0.03530169046496057,
+        0.08178650285198064
+      ],
+      "rms_step_rad": 0.0004079931922928949,
+      "reversals_per_joint": [
+        51,
+        57,
+        61,
+        64,
+        52,
+        59
+      ],
+      "line_peak_to_peak_mm": 0.2701526671323867,
+      "alpha_min": 0.4256189120913375,
+      "cartesian_factor_min": 0.1579561033535319
+    },
+    "target_only": {
+      "peak_to_peak_rad": [
+        0.0030639129861844694,
+        0.004667447191226359,
+        0.000613650836288171,
+        0.0006747398824873407,
+        0.004884478472303444,
+        0.002757729471359216
+      ],
+      "rms_step_rad": 7.835435088434158e-05,
+      "reversals_per_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "line_peak_to_peak_mm": 0.3800793803123148,
+      "alpha_min": 0.47466390807872727,
+      "cartesian_factor_min": 0.10869006969052859
+    },
+    "logged_command": {
+      "peak_to_peak_rad": [
+        0.01313081996406229,
+        0.03535210854205317,
+        0.07789371209251095,
+        0.06620524675975559,
+        0.03530169046496079,
+        0.08178650285197975
+      ],
+      "rms_step_rad": 0.0004079931922929348,
+      "reversals_per_joint": [
+        51,
+        57,
+        61,
+        64,
+        52,
+        59
+      ]
+    },
+    "logged_feedback": {
+      "peak_to_peak_rad": [
+        0.015702103433167025,
+        0.036061648626724285,
+        0.08206585923068621,
+        0.06928800525998224,
+        0.03920645637930664,
+        0.08477834238667104
+      ],
+      "rms_step_rad": 0.00032562352843431885,
+      "reversals_per_joint": [
+        16,
+        40,
+        12,
+        17,
+        32,
+        6
+      ]
+    }
+  },
+  "diagnostic_only_ablations": {
+    "no_rcm_correction": {
+      "peak_to_peak_rad": [
+        0.013413183328594869,
+        0.0357085656465701,
+        0.0781594860366146,
+        0.06642553258669959,
+        0.03593042491933174,
+        0.0818319198077222
+      ],
+      "rms_step_rad": 0.00046356300575077194,
+      "reversals_per_joint": [
+        55,
+        61,
+        61,
+        67,
+        53,
+        60
+      ],
+      "line_peak_to_peak_mm": 0.2730085914768171,
+      "alpha_min": 0.41885043955215145,
+      "cartesian_factor_min": 0.1579561033535354
+    },
+    "no_position_correction": {
+      "peak_to_peak_rad": [
+        0.01585244849076961,
+        0.035388087624388276,
+        0.08280968189990578,
+        0.06983718865914723,
+        0.03940612551350853,
+        0.08540410413702171
+      ],
+      "rms_step_rad": 0.0003131792883708861,
+      "reversals_per_joint": [
+        23,
+        34,
+        27,
+        27,
+        43,
+        26
+      ],
+      "line_peak_to_peak_mm": 0.26847434969549944,
+      "alpha_min": 1.0,
+      "cartesian_factor_min": 1.0
+    },
+    "half_position_gain": {
+      "peak_to_peak_rad": [
+        0.01287940989635139,
+        0.03484478592505558,
+        0.0773745308282594,
+        0.06562589225032378,
+        0.034576173970268576,
+        0.08154072118131728
+      ],
+      "rms_step_rad": 0.00032468304251100305,
+      "reversals_per_joint": [
+        41,
+        52,
+        47,
+        41,
+        50,
+        48
+      ],
+      "line_peak_to_peak_mm": 0.2697786222344567,
+      "alpha_min": 0.4256189120913382,
+      "cartesian_factor_min": 0.3159122067070708
+    }
+  },
+  "sensitivity": {
+    "command_wrt_feedback": [
+      [
+        0.3051717545332622,
+        0.28585600109209963,
+        -0.09711450310589953,
+        0.009927840771695173,
+        -0.6472653968359054,
+        0.09645224618992643
+      ],
+      [
+        -1.8781917202059795,
+        1.4845222631731936,
+        0.47120134988309914,
+        -0.31569570901890387,
+        -1.3158238476584927,
+        1.2759420758845508
+      ],
+      [
+        -2.4119322461491066,
+        0.8354199010351948,
+        1.5470272130002627,
+        -0.4040962853224528,
+        -1.8643935961737412,
+        1.7605030044887116
+      ],
+      [
+        2.0710068515672475,
+        -0.7092861459279121,
+        -0.4546011395101246,
+        1.339279351308953,
+        1.6017626924824668,
+        -1.4844052964591015
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0000000005838672,
+        0.0
+      ],
+      [
+        2.1094513513730817,
+        -0.5807856662265465,
+        -0.8947013085958133,
+        0.5434995453690306,
+        1.3658602382449203,
+        -1.065838304281641
+      ]
+    ],
+    "max_singular_gain": 6.620124839781932,
+    "finite_difference_crosscheck_max_abs": 3.3306690738754696e-08,
+    "rcm_rank": 3,
+    "reduced_singular_values_m": [
+      0.001160551769072776,
+      0.0005516810213292326,
+      0.0003074336062538771
+    ],
+    "reduced_condition_number": 3.774967165152395,
+    "note": "Static local sensitivity, not closed-loop stability or a plant model"
+  },
+  "versions": {
+    "python": "3.11.16 (main, Aug 27 2026, 14:44:21) [GCC 14.3.0]",
+    "numpy": "2.4.6",
+    "mujoco": "3.13.0"
+  },
+  "source_sha256": {
+    "/home/internuc/.ros/log/b56e91d4-c56c-11f1-979f-59d7ad5fc91e/hardware_control_trace.jsonl.1": "4cfe76fe4f89dc8d9a228c93b6feecefe71e75e780f149bba093bbb3e248d10d",
+    "/home/internuc/.ros/log/b56e91d4-c56c-11f1-979f-59d7ad5fc91e/hardware_control_trace.jsonl": "4ca462f633a1fad8a5c6da7571f8420556ad110dadf4c8955b910305908eae9a",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/scripts/replay_rcm_jitter.py": "3fb90e35d02bc3b0aa436517a5b1e17fdfe0fca0fc3a37a6420c919661b9c39a",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/scripts/decoupled_rcm_controller.py": "d9992c959cb04cc871d0d24befb167e990d2440609bea178e89578b01960f7c8",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/scripts/left_rcm_controller.py": "4a4bacfac71c2a0bad1c583316802a1dc299bc85b685218b7e7a9fda7f44929f",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/scripts/hardware_rcm_runtime.py": "2c5e17f2130ef01e3a646a2f08e3483ab8e6f46cd967c3da6752e22de660e806",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/models/dual_i5h_with_surgical_end_effectors.xml": "a31d1c60e3e03fa8568734d1b030e8c7400219c12ea398686b7e6033bb3702de",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/config/rcm_points.json": "38a1c837efe602b5904dcf0caaea8b339f7336e8cafe65361b91b765f273a6f2",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/config/pose_alignment_right.json": "05d54e37b9bf5f25f417c155c4cf33b80fe6577b6d92136d803b173dfd0d898d",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/config/right_rcm_reference.json": "83d900cc5ab5db1d85f3129147eb4a61e021d3b2cd20ca37a9f59a4b79db6876",
+    "/home/internuc/test/surgical_rcm/dual_arm_rcm/config/omega7_hardware_migration.json": "d2e77e92bc2b4d4993dfde1cd294a02aa73d68b7420098e1e28e6bcd98a9eea3"
+  },
+  "scope": "Right-arm rigid 6-axis output + virtual insertion; no wrist replay, plant, ROS or hardware.",
+  "assumptions": [
+    "Current base calibration, reference pose, model and response config; checked against historical outputs",
+    "Old pre-solve virtual state is reconstructed from previous contiguous row",
+    "Feedback is prescribed historical data; counterfactual output does not change the plant",
+    "Ablations are one-step evaluations at recorded state, not deployable controllers"
+  ]
+}
