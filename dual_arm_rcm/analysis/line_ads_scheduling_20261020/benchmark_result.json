@@ -1,0 +1,37 @@
+{
+  "kind": "synthetic; 20 ms fake ADS delay; no hardware",
+  "synchronous": {
+    "control_hz": 33.33466558995064,
+    "mean_interval_ms": 29.998801016965015,
+    "max_interval_ms": 30.622156002209522,
+    "mean_submit_ms": 20.14459884885582,
+    "max_submit_ms": 20.64158998837229,
+    "ads": null
+  },
+  "asynchronous": {
+    "control_hz": 99.99241091420136,
+    "mean_interval_ms": 10.00075896617846,
+    "max_interval_ms": 10.79220800602343,
+    "mean_submit_ms": 0.04188765063493823,
+    "max_submit_ms": 0.42836500506382436,
+    "ads": {
+      "submitted_sequence": 60,
+      "overwritten": 29,
+      "pending_sequence": 60,
+      "inflight_sequence": 59,
+      "acknowledged_command_age_ms": 30.207327989046462,
+      "max_command_age_ms": 50.0,
+      "last_write": {
+        "raw_value": 0.084056,
+        "sent_monotonic_s": 101751.698990641,
+        "command_sequence": 57,
+        "command_stamp_s": 101751.67556908,
+        "write_started_s": 101751.678928955,
+        "ads_write_ms": 20.066250988747925,
+        "queue_wait_ms": 3.3598750014789402,
+        "command_age_ms": 23.426125990226865
+      },
+      "error": null
+    }
+  }
+}

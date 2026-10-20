@@ -221,7 +221,11 @@ def main(default_control_mode="decoupled", default_config=CONFIG_PATH,
                     print(f"关节指令在{ramp_substeps}个物理步内送达；控制周期仍为{model.opt.timestep * CONTROL_SUBSTEPS * 1000:g} ms。")
                     if not controller.unlimited_commands:
                         print(f"AUBO/line指令增量倍率={controller.rigid_step_scale:g}；mu增量及关节位置范围保持原值。")
-                print(f"平移比例={config['position_scale']}，目标半径={config['max_target_translation_m'] * 1000:g} mm")
+                if "forward_position_scale" in config:
+                    print(f"主手X前后比例={config['forward_position_scale']:g}，范围±{config['max_forward_translation_m'] * 1000:g} mm；"
+                          f"横向比例={config['position_scale']:g}，横向范围半径={config['max_target_translation_m'] * 1000:g} mm")
+                else:
+                    print(f"平移比例={config['position_scale']}，目标半径={config['max_target_translation_m'] * 1000:g} mm")
                 if not decoupled:
                     print(f"旋转比例={config['orientation_scale']}")
                     print(f"目标转角上限={config['max_target_rotation_deg']:g}°，目标转动限速={config['rotation_step_deg'] / (model.opt.timestep * CONTROL_SUBSTEPS):g}°/s")

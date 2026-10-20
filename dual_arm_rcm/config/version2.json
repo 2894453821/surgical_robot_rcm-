@@ -1,8 +1,22 @@
 {
+  "line_ads": {
+    "enabled": true,
+    "ip": "192.168.0.7",
+    "ams_net_id": "5.105.83.149.1.1",
+    "port": 851,
+    "position_units_per_m": 1000.0,
+    "output_multiplier": 1.0,
+    "max_command_age_s": 0.05,
+    "timeout_ms": 20,
+    "startup_timeout_ms": 1000
+  },
   "device_index": 0,
   "expected_serial": 11810,
   "gravity_compensation": true,
   "position_scale": 0.1,
+  "forward_position_scale": 2.0,
+  "forward_direction": -1.0,
+  "max_forward_translation_m": 0.06,
   "orientation_scale": 1.0,
   "axis_alignment": [
     [
@@ -52,7 +66,8 @@
   "decoupled_command_ramp_substeps": 1,
   "hardware_control_rate_hz": 100.0,
   "decoupled_rigid_step_scale": 0.75,
-  "version_name": "版本2号：RCM跟随优先：轴线参考，取消mu杆段边界，比例0.10，25 mm范围，30 mm/s，追踪增益8，50 ms滤波，30 ms减速恢复平滑，领先0.010/0.030 rad",
+  "decoupled_line_motion_weight": 5.0,
+  "version_name": "版本2号：前后反向，line发送不放大，line权重5，前后比例2.0/范围60mm，横向比例0.10/范围25mm，轴线参考，30mm/s，追踪增益8，50ms滤波，30ms恢复，领先0.010/0.030rad",
   "hardware_solver_state_mode": "virtual_reference",
   "hardware_virtual_reference_tracking_mode": "target",
   "hardware_virtual_reference_max_lead_rad": null,

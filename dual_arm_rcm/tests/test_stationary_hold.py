@@ -83,7 +83,7 @@ class StationaryHoldTest(unittest.TestCase):
             last_physical_target = None
             last_feedback_received = None
             def freeze_mapping(self): pass
-            def start(self, *args): pass
+            def start(self, *args, **kwargs): pass
             def sync_feedback(self, *args, **kwargs):
                 self.last_feedback_received = clock[0]
                 # Alternating measured noise used to generate alternating targets.

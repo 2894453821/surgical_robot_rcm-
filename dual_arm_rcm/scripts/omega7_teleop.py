@@ -1,6 +1,7 @@
 """Single OMEGA7 acquisition and six-dimensional RCM target mapping."""
 
 from pathlib import Path
+from dataclasses import replace
 import sys
 import threading
 import time
@@ -30,11 +31,41 @@ class SingleOmegaWorker:
         self.info = {}
         self.thread = None
         self.heartbeat = time.perf_counter()
+        self._stage = ("startup", time.perf_counter())
+        self._call_ms = {}
+
+    def _timed_call(self, stage, function):
+        begin = time.perf_counter()
+        self._stage = (stage, begin)
+        try:
+            return function()
+        finally:
+            self._call_ms = dict(self._call_ms, **{
+                stage: 1000 * (time.perf_counter() - begin)})
+
+    def diagnostics(self):
+        stage, started = self._stage
+        now = time.perf_counter()
+        with self.lock:
+            snapshot = self.snapshot
+        return dict(stage=stage, stage_elapsed_ms=1000*(now-started),
+                    last_call_ms=dict(self._call_ms),
+                    sample_age_ms=1000*(now-snapshot[0].timestamp_s) if snapshot else None,
+                    publication_age_ms=1000*(now-snapshot[1]) if snapshot else None,
+                    error=str(self.error) if self.error else None)
 
     def latest(self):
         with self.lock:
             self.heartbeat = time.perf_counter()
             return self.snapshot
+
+    def _consumer_age(self, now):
+        with self.lock:
+            return now - self.heartbeat
+
+    def _publish_snapshot(self, snapshot):
+        with self.lock:
+            self.snapshot = snapshot
 
     def _run(self):
         reader = None
@@ -69,16 +100,17 @@ class SingleOmegaWorker:
             dt_min, dt_max = float("inf"), 0.0
             while not self.stop_event.is_set():
                 now = time.perf_counter()
-                with self.lock:
-                    age = now - self.heartbeat
+                age = self._consumer_age(now)
+                if self.stop_event.is_set():
+                    break
                 if age > self.config["consumer_timeout_s"]:
                     raise Omega7Error("仿真心跳超时，关闭主手力输出")
-                sample = reader.read()
+                sample = self._timed_call("read_pose_gripper", reader.read)
                 if not sample.valid:
                     raise Omega7Error(sample.error_message)
                 # Never apply a force after an invalid read.
                 if self.config["gravity_compensation"]:
-                    reader.update_gravity_compensation()
+                    self._timed_call("gravity_compensation", reader.update_gravity_compensation)
                 count += 1
                 arrival = time.perf_counter()
                 if previous_read is not None:
@@ -97,20 +129,21 @@ class SingleOmegaWorker:
                                            max_ms=dt_max, std_ms=(dt_m2 / dt_count) ** .5)
                     dt_count, dt_mean, dt_m2 = 0, 0.0, 0.0
                     dt_min, dt_max = float("inf"), 0.0
-                    status = reader.status()
+                    status = self._timed_call("status", reader.status)
                     if self.config["gravity_compensation"] and (not status[5] or not status[10]):
                         raise Omega7Error(f"主手力输出/重力补偿已停止，状态: {status}")
-                with self.lock:
-                    self.snapshot = (sample, arrival, rate, tuple(status))
+                self._publish_snapshot((sample, arrival, rate, tuple(status)))
                 next_read += period
                 if arrival - next_read > 5 * period:
                     next_read = arrival + period
+                self._stage = ("wait", time.perf_counter())
                 self.stop_event.wait(max(0, next_read - time.perf_counter()))
         except BaseException as error:
             self.error = error
         finally:
             if reader is not None:
                 try:
+                    self._stage = ("close", time.perf_counter())
                     reader.close()
                 except BaseException as error:
                     self.error = self.error or error
@@ -137,6 +170,44 @@ class SingleOmegaWorker:
             raise Omega7Error(str(self.error)) from self.error
 
 
+class ForwardPoseMapper(IncrementalPoseMapper):
+    """Independent device-X gain/range; preserve the transverse disk."""
+
+    def __init__(self, config):
+        super().__init__(config["position_scale"], config["orientation_scale"],
+                         np.asarray(config["axis_alignment"]),
+                         config["max_target_translation_m"],
+                         np.deg2rad(config["max_target_rotation_deg"]))
+        self.forward_scale = float(config["forward_position_scale"])
+        self.forward_range = float(config["max_forward_translation_m"])
+        self.forward_direction = float(config.get("forward_direction", 1.0))
+        if self.forward_direction not in (-1.0, 1.0):
+            raise ValueError("Forward direction must be +1 or -1")
+        if (not np.isfinite([self.forward_scale, self.forward_range]).all()
+                or min(self.forward_scale, self.forward_range) <= 0):
+            raise ValueError("Forward translation scale/range must be finite and positive")
+
+    def limit_translation(self, world_delta):
+        local = self.axis_alignment.T @ world_delta
+        local[0] = np.clip(local[0], -self.forward_range, self.forward_range)
+        transverse = np.linalg.norm(local[1:])
+        if transverse > self.max_translation_m:
+            local[1:] *= self.max_translation_m / transverse
+        return self.axis_alignment @ local
+
+    def update(self, sample, target_position_m, target_rotation_matrix, clutch_pressed):
+        mapped = super().update(sample, target_position_m, target_rotation_matrix, clutch_pressed)
+        if mapped is None or mapped.just_engaged:
+            return mapped
+        local = (sample.position_m - self._master_position_anchor).copy()
+        local *= np.array([self.forward_direction * self.forward_scale,
+                           self.position_scale, self.position_scale])
+        world = self.axis_alignment @ local
+        limited = self.limit_translation(world)
+        return replace(mapped, position_m=self._target_position_anchor + limited,
+                       translation_limited=bool(np.linalg.norm(world-limited) > 1e-12))
+
+
 class OmegaTargets:
     """Clutch-relative mapping with global bounds and pose rate limits."""
 
@@ -150,6 +221,8 @@ class OmegaTargets:
             np.asarray(config["axis_alignment"]), config["max_target_translation_m"],
             np.deg2rad(config["max_target_rotation_deg"]),
         )
+        if "forward_position_scale" in config or "max_forward_translation_m" in config:
+            self.mapper = ForwardPoseMapper(config)
         self.clutch = GripperClutch(config["engage_travel_m"], config["release_travel_m"])
         self.engaged = False
         self.need_release = True
@@ -243,7 +316,9 @@ class OmegaTargets:
                 self.translation_quiet_since = time.monotonic()
         delta = (self.rotation_position if self.rotation_only else mapped.position_m) - self.origin
         length = np.linalg.norm(delta)
-        if length > self.config["max_target_translation_m"]:
+        if isinstance(self.mapper, ForwardPoseMapper):
+            delta = self.mapper.limit_translation(delta)
+        elif length > self.config["max_target_translation_m"]:
             delta *= self.config["max_target_translation_m"] / length
         requested = self.origin + delta
         if self.translation_filter_tau > 0:

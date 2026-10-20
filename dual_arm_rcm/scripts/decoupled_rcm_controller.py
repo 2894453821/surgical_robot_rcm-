@@ -47,6 +47,11 @@ class DecoupledRCMController(LeftRCMController):
         self.rcm_recovery_m = 0.0003
         # Optional simulation response settings; the default behavior is kept.
         response = response_config or {}
+        # Larger preference lowers line's normalized motion cost. Physical
+        # bounds are independent of this coordinate scaling (see solve).
+        self.line_motion_weight = float(response.get("decoupled_line_motion_weight", 1.0))
+        if not np.isfinite(self.line_motion_weight) or self.line_motion_weight <= 0:
+            raise ValueError("decoupled_line_motion_weight must be finite and positive")
         self.limit_rcm_segment = response.get("decoupled_limit_rcm_segment", True)
         if type(self.limit_rcm_segment) is not bool:
             raise ValueError("decoupled_limit_rcm_segment must be boolean")
@@ -222,6 +227,8 @@ class DecoupledRCMController(LeftRCMController):
         mujoco.mj_jacSite(self.model, self.data, self.jac_top, None, self.top_id)
         # Eight variables: six AUBO joints, insertion, geometric mu.
         scales = np.r_[STEP_LIMITS[:7] * self.rigid_step_scale, 0.035]
+        line_preference = np.sqrt(self.line_motion_weight)
+        scales[6] *= line_preference
         rcm = np.column_stack(((1 - mu) * self.jac_bottom @ self.rigid_map
                                + mu * self.jac_top @ self.rigid_map, segment)) * scales
         if self.reference_mode == "continuum_tip":
@@ -298,6 +305,9 @@ class DecoupledRCMController(LeftRCMController):
         if debug:
             lstsq_ms = (time.perf_counter() - lstsq_start) * 1000
         lead_bounds = np.ones(8)
+        # Undo the preference in bounds: the allowed physical line step stays
+        # STEP_LIMITS[6] * rigid_step_scale, regardless of solver preference.
+        lead_bounds[6] /= line_preference
         lead_bounds[:6] = self.hardware_target_lead_scale
         # mu describes the pivot on the shaft line, not an actuator position.
         # Optional segment bounds must not change physical joint/insertion bounds.

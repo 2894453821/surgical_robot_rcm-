@@ -1,0 +1,14 @@
+{
+  "thread": {
+    "cycles": 300,
+    "work_mean_ms": 1.6852722397500959,
+    "work_max_ms": 9.536592013319023,
+    "sample_age_max_ms": 2.182215001084842
+  },
+  "process": {
+    "cycles": 300,
+    "work_mean_ms": 0.7605210135322219,
+    "work_max_ms": 3.8837840111227706,
+    "sample_age_max_ms": 1.9661280093714595
+  }
+}

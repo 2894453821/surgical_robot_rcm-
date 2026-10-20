@@ -113,6 +113,7 @@ class AuboRcmHardwareAdapter:
         self._frozen_mapping = None
         self._source_check = (0.0, "尚未检查命令源")
         self._source_timer = None
+        self._pose_stream = None
         self.last_physical_target = None
         self.last_physical_feedback = None
         self.last_command_stamp_ros_s = None
@@ -129,7 +130,7 @@ class AuboRcmHardwareAdapter:
         with self._lock:
             return self._control_status
 
-    def start(self, model, data, controller) -> None:
+    def start(self, model, data, controller, startup_poll=None) -> None:
         if controller.side != "right":
             raise RuntimeError("真机迁移入口只允许控制右臂")
         self.sync_feedback(controller.model, controller.data, controller, kinematic=True)
@@ -139,7 +140,7 @@ class AuboRcmHardwareAdapter:
             raise RuntimeError("没有 AUBO 右臂关节反馈")
         self._start_mode(
             "enable_rcm_control", "ACTIVE|rcm_six_axis_unlimited",
-            sample[0], "RCM ServoJ")
+            sample[0], "RCM ServoJ", startup_poll=startup_poll)
         ros.logwarn("AUBO 右臂六轴无限制 RCM ServoJ 已启用")
 
     def start_pose_return(self, physical_target) -> None:
@@ -156,7 +157,19 @@ class AuboRcmHardwareAdapter:
         ros.logwarn("AUBO 右臂慢速自动回位已启用")
 
     def _start_mode(self, command, expected_status,
-                    initial_physical_positions, description) -> None:
+                    initial_physical_positions, description, startup_poll=None) -> None:
+        def wait_for_startup(duration):
+            if startup_poll is None:
+                ros.sleep(duration)
+                return
+            end = time.monotonic() + duration
+            while not ros.is_shutdown():
+                startup_poll()
+                remaining = end - time.monotonic()
+                if remaining <= 0:
+                    return
+                ros.sleep(min(.01, remaining))
+
         if self._started:
             raise RuntimeError(f"AUBO {self._mode} 已经启用")
         self._check_sources()
@@ -166,13 +179,25 @@ class AuboRcmHardwareAdapter:
         with self._lock:
             self._control_status = ""
         self._mode = description
-        ros.sleep(0.2)
+        wait_for_startup(0.2)
+        if command == "enable_pose_return":
+            from pose_return_stream import PoseReturnStream
+            goal = np.asarray(initial_physical_positions, dtype=float).copy()
+            self._pose_stream = PoseReturnStream(
+                lambda: self.publish_physical_target(goal), self._pose_stream_guard,
+                on_error=lambda: self.control_publisher.publish("fault_rcm_control"))
+            self._pose_stream.start()
         deadline = time.monotonic() + 3.0
         while not ros.is_shutdown() and time.monotonic() < deadline:
+            if startup_poll is not None:
+                startup_poll()
             # Publish on the mode's own mailbox before asking its worker to
             # enter. Pose return receives the final goal; its driver starts
             # the speed-limited trajectory from measured q.
-            self.publish_physical_target(initial_physical_positions)
+            if command == "enable_pose_return":
+                self.refresh_pose_return_lease()
+            else:
+                self.publish_physical_target(initial_physical_positions)
             self.control_publisher.publish(command)
             status = self._status()
             if status.startswith(expected_status):
@@ -181,8 +206,28 @@ class AuboRcmHardwareAdapter:
                 return
             if status.startswith(("ERROR", "FAULT", "REJECTED")):
                 raise RuntimeError(f"AUBO 拒绝进入{description}: {status}")
-            ros.sleep(0.05)
+            wait_for_startup(0.05)
         raise RuntimeError(f"等待 AUBO {description}使能确认超时")
+
+    def _pose_stream_guard(self):
+        self._assert_sources()
+        sample = self.state_buffer.latest()
+        if sample is None or time.monotonic() - sample[1] > .1:
+            raise RuntimeError("自动回位反馈超时")
+        status = self._status()
+        if status.startswith(("FAULT", "ERROR", "REJECTED")):
+            raise RuntimeError(status)
+        return not self._closed and not status.startswith("INACTIVE|pose_return_complete")
+
+    def refresh_pose_return_lease(self):
+        if self._pose_stream is not None:
+            self._pose_stream.touch()
+
+    def _stop_pose_stream(self):
+        stream = getattr(self, "_pose_stream", None)
+        if stream is not None:
+            stream.stop()
+            self._pose_stream = None
 
     def _check_sources(self, event=None):
         # DDS graph inspection must never run inside the 100 Hz loop. This runs before enable
@@ -279,6 +324,7 @@ class AuboRcmHardwareAdapter:
     def stop_pose_return(self, reason="operator_request") -> None:
         # A fixed sleep is not proof of exit. Never let the next RCM session
         # start until the owner worker has acknowledged leaving Servo mode.
+        self._stop_pose_stream()
         with self._lock:
             self._control_status = ""
         self.control_publisher.publish("disable_pose_return")
@@ -308,7 +354,12 @@ class AuboRcmHardwareAdapter:
         command = ("fault_rcm_control" if fault_reason is not None else "disable_pose_return"
                    if self._mode == "慢速自动回位"
                    else "disable_rcm_control")
+        # Signal stop first; never switch to RCM with a publisher still alive.
+        stream = getattr(self, "_pose_stream", None)
+        if stream is not None:
+            stream.stop_event.set()
         self.control_publisher.publish(command)
+        self._stop_pose_stream()
         # Give DDS a short opportunity to flush the stop command before
         # tearing down the subscriber and returning from the control loop.
         time.sleep(0.05)
@@ -355,7 +406,7 @@ def materialize_model(core_root: Path, support_root: Path) -> Path:
     return source
 
 
-def apply_aubo_pose(model, data, model_joint_names, positions) -> None:
+def apply_aubo_pose(model, data, model_joint_names, positions, kinematic=False) -> None:
     import mujoco
 
     for name, value in zip(model_joint_names, positions):
@@ -370,7 +421,11 @@ def apply_aubo_pose(model, data, model_joint_names, positions) -> None:
             model, mujoco.mjtObj.mjOBJ_ACTUATOR, actuator_name)
         if actuator_id >= 0:
             data.ctrl[actuator_id] = value
-    mujoco.mj_forward(model, data)
+    if kinematic:
+        from hardware_rcm_runtime import forward_kinematics
+        forward_kinematics(model, data)
+    else:
+        mujoco.mj_forward(model, data)
 
 
 def apply_joint_target(model, data, joint_name: str,
@@ -439,6 +494,8 @@ def main() -> None:
             raise ValueError("hardware target lead requires driver RCM command speed limiting")
     package_root = PACKAGE_ROOT
     core_root, support_root = configure_core_paths(package_root)
+    runtime_config_path = Path(ros.get_param("~control_config", str(
+        core_root / "config" / "omega7_hardware_migration.json")))
 
     import mujoco
     from mujoco import viewer
@@ -533,11 +590,15 @@ def main() -> None:
         "~auto_return_tolerance_rad", np.deg2rad(0.5)))
     if auto_return_speed <= 0.0 or auto_return_tolerance <= 0.0:
         raise ValueError("自动回位速度和到位容差必须为正数")
+    from line_ads import create_line_zero_callback
+    line_zero_callback = create_line_zero_callback(
+        runtime_config_path, hardware_motion_enabled, preflight_only)
     panel = PoseAlignmentPanel(
         alignment_path, reference_path, feedback_joint_names, reference, preflight_only,
         simulation_side=simulation_side,
         hardware_motion_enabled=hardware_motion_enabled,
-        pose_return_supported=ros.get_param("~driver_pose_return_supported", False))
+        pose_return_supported=ros.get_param("~driver_pose_return_supported", False),
+        line_zero_callback=line_zero_callback)
     placement_hardware_adapter = None
     if hardware_motion_enabled:
         placement_hardware_adapter = AuboRcmHardwareAdapter(
@@ -586,6 +647,35 @@ def main() -> None:
     announced_ready = False
     auto_return_active = False
     auto_return_target = None
+
+    def fail_auto_return(error):
+        nonlocal auto_return_active, auto_return_target, accepted_pose, announced_ready
+        reason = str(error)
+        auto_return_active = False
+        auto_return_target = accepted_pose = None
+        announced_ready = False
+        gate.reset()
+        panel.set_hardware_fault(reason)
+        try:
+            placement_hardware_adapter.close(fault_reason=reason)
+        except Exception as stop_error:
+            reason += f"；停止请求/退出也失败：{stop_error}"
+            panel.set_hardware_fault(reason)
+        status_publisher.publish(f"AUTO_RETURN_FAULT|{reason}")
+        ros.logerr("自动回位已请求停止，保留面板显示故障：%s", reason)
+
+    def stop_auto_return(reason):
+        nonlocal auto_return_active, auto_return_target
+        try:
+            placement_hardware_adapter.stop_pose_return(reason)
+        except RuntimeError as error:
+            fail_auto_return(error)
+            return False
+        auto_return_active = False
+        auto_return_target = None
+        panel.set_auto_return_state(False)
+        return True
+
     rate = ros.Rate(50)
     scene_output = None
     if hardware_motion_enabled:
@@ -610,21 +700,22 @@ def main() -> None:
             if not panel.pump():
                 status_publisher.publish("CANCELLED|alignment_panel_closed")
                 break
+            if panel.hardware_fault:
+                rate.sleep()
+                continue
+            if auto_return_active:
+                try:
+                    placement_hardware_adapter.refresh_pose_return_lease()
+                except RuntimeError as error:
+                    fail_auto_return(error)
+                    continue
             if panel.auto_return_requested and not auto_return_active:
                 auto_return_target = panel.physical_target_near_actual().copy()
                 try:
                     placement_hardware_adapter.start_pose_return(auto_return_target)
                 except RuntimeError as error:
-                    placement_hardware_adapter.stop_pose_return("start_failed")
-                    auto_return_target = None
-                    panel.set_auto_return_state(
-                        False, f"自动回位启动失败：{error}")
-                    status_publisher.publish(
-                        f"AUTO_RETURN_REJECTED|{error}")
-                    ros.logerr("自动回位启动失败：%s", error)
+                    fail_auto_return(error)
                     continue
-                placement_hardware_adapter.publish_physical_target(
-                    auto_return_target)
                 auto_return_active = True
                 gate.reset()
                 accepted_pose = None
@@ -634,7 +725,8 @@ def main() -> None:
                     f"慢速自动回位已启动｜限速 {np.rad2deg(auto_return_speed):.1f}°/s")
                 status_publisher.publish("AUTO_RETURN_ACTIVE|pose_return_slow")
             if panel.auto_return_cancel_requested and auto_return_active:
-                placement_hardware_adapter.stop_pose_return("operator_request")
+                if not stop_auto_return("operator_request"):
+                    continue
                 auto_return_active = False
                 auto_return_target = None
                 gate.reset()
@@ -643,12 +735,13 @@ def main() -> None:
             base_xyz, base_quaternion = panel.base_pose()
             model.body_pos[base_id] = base_xyz
             model.body_quat[base_id] = base_quaternion
-            mujoco.mj_forward(model, data)
+            from hardware_rcm_runtime import forward_kinematics
+            forward_kinematics(model, data)
             requested_reference = panel.reference_pose()
             if not np.allclose(requested_reference, reference, atol=1e-12):
                 if auto_return_active:
-                    placement_hardware_adapter.stop_pose_return(
-                        "rcm_target_changed")
+                    if not stop_auto_return("rcm_target_changed"):
+                        continue
                     auto_return_active = False
                     auto_return_target = None
                     panel.set_auto_return_state(
@@ -688,10 +781,10 @@ def main() -> None:
 
             mapped_positions = panel.mapping(positions)
             # 基座标定变化后，在自动生成的参考摆位上重新计算目标 RCM 世界坐标。
-            apply_aubo_pose(model, data, model_joint_names, reference)
+            apply_aubo_pose(model, data, model_joint_names, reference, kinematic=True)
             control_config["point_world_m"] = shaft_reference_point(
                 model, data, control_config).tolist()
-            apply_aubo_pose(model, data, model_joint_names, mapped_positions)
+            apply_aubo_pose(model, data, model_joint_names, mapped_positions, kinematic=True)
             axis_error = rcm_axis_error(model, data, control_config)
             result = gate.update(
                 mapped_positions, now, extra_condition=axis_error <= axis_tolerance)
@@ -703,17 +796,20 @@ def main() -> None:
                 axis_error, result.ready, result.stable_elapsed_s)
             if auto_return_active and placement_hardware_adapter._status().startswith(
                     "INACTIVE|pose_return_complete"):
-                placement_hardware_adapter.stop_pose_return("driver_target_reached")
+                if not stop_auto_return("driver_target_reached"):
+                    continue
                 auto_return_active = False
                 auto_return_target = None
                 panel.set_auto_return_state(
                     False, "自动回位完成｜已退出 Servo 模式｜请确认 RCM 摆位")
                 status_publisher.publish("AUTO_RETURN_COMPLETE|servo_disabled")
             if auto_return_active:
-                placement_hardware_adapter.assert_active(
-                    "ACTIVE|pose_return_slow")
-                placement_hardware_adapter.publish_physical_target(
-                    auto_return_target)
+                try:
+                    placement_hardware_adapter.assert_active(
+                        "ACTIVE|pose_return_slow")
+                except RuntimeError as error:
+                    fail_auto_return(error)
+                    continue
                 physical_error = wrapped_joint_error(
                     positions, auto_return_target)
                 maximum_physical_error = float(
@@ -722,7 +818,8 @@ def main() -> None:
                     maximum_physical_error, auto_return_speed)
                 if (result.ready
                         and maximum_physical_error <= auto_return_tolerance):
-                    placement_hardware_adapter.stop_pose_return("target_reached")
+                    if not stop_auto_return("target_reached"):
+                        continue
                     auto_return_active = False
                     auto_return_target = None
                     panel.set_auto_return_state(
@@ -730,7 +827,7 @@ def main() -> None:
                         "自动回位完成｜已退出 Servo 模式｜请确认 RCM 摆位")
                     status_publisher.publish("AUTO_RETURN_COMPLETE|servo_disabled")
             if panel.show_reference_pose:
-                apply_aubo_pose(model, data, model_joint_names, reference)
+                apply_aubo_pose(model, data, model_joint_names, reference, kinematic=True)
             sync_placement()
 
             error_deg = np.rad2deg(result.joint_error)
@@ -768,7 +865,7 @@ def main() -> None:
     if scene_output is not None:
         scene_output.close()
     if auto_return_active:
-        placement_hardware_adapter.stop_pose_return("alignment_window_closed")
+        stop_auto_return("alignment_window_closed")
         panel.set_auto_return_state(False)
 
     if accepted_pose is None or final_base_xyz is None:
@@ -863,8 +960,7 @@ def main() -> None:
         sys.argv.append("--no-gravity-compensation")
     run_omega7_rcm.main(
         default_control_mode="decoupled",
-        default_config=Path(ros.get_param("~control_config", str(
-            core_root / "config" / "omega7_hardware_migration.json"))),
+        default_config=runtime_config_path,
         control_side="right",
         hardware_adapter=hardware_adapter)
 

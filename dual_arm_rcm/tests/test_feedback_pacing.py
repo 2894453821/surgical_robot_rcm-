@@ -115,7 +115,7 @@ class FeedbackPacingTest(unittest.TestCase):
             last_physical_target = None
             last_feedback_received = None
             def freeze_mapping(self): pass
-            def start(self, *args): pass
+            def start(self, *args, **kwargs): pass
             def sync_feedback(self, *args, **kwargs):
                 self.last_feedback_received = time.monotonic()
                 return len(commands) % 2 == 0

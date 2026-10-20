@@ -1,5 +1,76 @@
 # AUBO RCM driver V1 integration
 
+2026-10-20 line clutch: upper RCM now submits line ADS targets only while its
+existing master clutch is active. Release discards queued line work; re-engagement
+rebases model displacement onto the last acknowledged PLC target. An SDK write
+already in flight remains guarded and cannot be recalled. AUBO hold publication
+and the driver's watchdog are unchanged. See [line contract](../dual_arm_rcm/LINE_ADS.md).
+
+2026-10-20 full startup fix: a nonblocking shared-memory slot retains the latest
+master sample and its original timestamp instead of queued old samples. ADS
+connection/alignment completes before master acquisition starts. During AUBO
+enable waits, the controlling thread checks master health every 10 ms; regular
+line publication requires enable confirmation and master engagement. Normal shutdown also
+requests driver/ADS stop before joining the master. Driver limits are unchanged.
+See [validation record](../dual_arm_rcm/analysis/omega_process_20261020.md).
+
+2026-10-20 acquisition startup fix: queued pre-initialization heartbeats must not
+rewind the post-initialization lease. Reproduced with a slow fake device; heartbeat
+timestamps now advance monotonically. Driver behavior and timeouts are unchanged.
+
+2026-10-20 acquisition isolation: hardware RCM now starts OMEGA7 in a separate
+Python interpreter, avoiding shared-GIL contention with RCM computation.
+Bounded nonblocking IPC preserves source timestamps and consumer heartbeat.
+ADS retains its asynchronous writer; the C++ driver and its 80 ms command
+watchdog are unchanged. Acquisition channel reset/EOF now reports a worker fault.
+128 offline regression tests and 12 build tests passed; installation was verified.
+Restart with the existing version2 command. No hardware validation has been performed.
+See [record](../dual_arm_rcm/analysis/omega_process_20261020.md).
+
+2026-10-20 pose-return refresh: the upper adapter now uses a single 20 ms
+fixed-goal publisher independent of Tk/model processing and fresh-frame gating.
+The driver's 80 ms target watchdog is unchanged. The publisher checks an 80 ms
+UI lease, 100 ms feedback freshness and source/driver status; faults request
+stop. It is stopped/joined before mode transition. No automatic retry/reset.
+Pose-return errors stay visible in the upper panel with motion actions disabled.
+118 full offline tests and the subsequently expanded 8-test focused suite passed;
+hardware validation pending. See
+[record](../dual_arm_rcm/analysis/pose_return_stream_20261020.md).
+
+2026-10-20 scheduling update: upper line ADS writes now run on one dedicated
+worker, with a latest-only mailbox. AUBO target publication no longer waits
+for the ADS reply. Errors or unacknowledged work exceeding 50 ms trigger
+the existing upper fault path. Pending work is discarded on exit; an in-flight
+SDK call cannot be undone. AUBO driver code and watchdogs are unchanged.
+Viewer signals are coalesced to ~30 Hz; per-cycle trace remains available.
+This is not synchronized physical actuation or a measured line feedback loop.
+The idle false alarm has been corrected: an already delivered command aging
+past 50 ms does not fault when there is no outstanding work. Producer liveness
+remains protected by the existing AUBO watchdog.
+111 Python offline tests passed; hardware validation is pending. See
+[diagnosis](../dual_arm_rcm/analysis/line_ads_scheduling_20261020/REPORT.md).
+
+2026-10-20: Version 2 now sets upper IK `decoupled_line_motion_weight=5.0`
+(initial adjustment 1.5, default 1.0). Device-X/world-Y mapping uses gain 2.0
+and +/-60 mm range; transverse gain 0.1 and 25 mm disk radius remain.
+Physical step bounds and governor speed limits remain. AUBO driver settings
+and ADS conversion are unchanged. The viewer displays acknowledged ADS raw
+values and derived PLC targets, not actual line feedback. New-configuration
+hardware validation is pending; 90 offline tests passed.
+
+2026-10-20 earlier ADS timeout fix (synchronous stage): line output reuses a symbol handle,
+matching the old src AdsVariable lifecycle. Startup timeout is 1000 ms and
+runtime write timeout is 20 ms (previously 5 ms). The driver and fault handling
+were unchanged; ADS latency was then part of the upper control cycle.
+The reported upper_rcm_protection followed an ADS handle lookup timeout.
+
+2026-10-20: The upper hardware loop adds optional [line-only ADS output](../dual_arm_rcm/LINE_ADS.md).
+The AUBO driver, six-axis command protocol and tuning are unchanged. ADS errors
+use the existing upper-layer fault/close path; PLC power/mode requests are not
+written. The user confirmed PLC 192.168.0.7 and mm units; version2.json now
+enables ADS with 1000 PLC units per model metre, assuming matching positive
+directions. No hardware validation was performed.
+
 2026-10-18: The current driver and launch sources are preserved in [version 2](../dual_arm_rcm/versions/version2/README.md), with a SHA-256 manifest. The 0.050 rad driver lead guard remains unchanged. This freeze adds no hardware validation; upper-layer historical test cleanup does not establish that previous failures are fixed.
 
 2026-10-18 current lead thresholds: tracking JSON slowdown/hold doubles to
@@ -540,3 +611,9 @@ reliable/keep-last(1). DDS endpoint discovery replaces ROS master queries.
 
 Build, DDS tests, known baseline test failures and validation limits are recorded
 in [ROS2_MIGRATION.md](../ROS2_MIGRATION.md). No physical robot was started.
+2026-10-20 latest upper-layer change: version2 reverses device-X translation
+only (`forward_direction=-1`). The requested 20x line output has subsequently
+been cancelled: `line_ads.output_multiplier=1`, restoring the original ADS
+conversion and initial-position alignment. Viewer values reflect actual commands.
+AUBO driver code, protocol and protection are unchanged. Hardware validation
+is pending; see [LINE_ADS.md](../dual_arm_rcm/LINE_ADS.md).

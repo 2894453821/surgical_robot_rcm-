@@ -39,6 +39,100 @@ def scene():
 
 
 class HardwareRuntimeTest(unittest.TestCase):
+    def test_viewer_gets_latest_row_while_trace_keeps_all_rows(self):
+        from collections import deque
+        output = runtime.SceneOutput.__new__(runtime.SceneOutput)
+        output.stop = Mock()
+        output.stop.wait.side_effect = [False, True]
+        output.stop.is_set.return_value = False
+        output.latest = None
+        output.rows = deque([{"stamp": 1., "sequence": 1},
+                             {"stamp": 1.01, "sequence": 2},
+                             {"stamp": 1.02, "sequence": 3}])
+        output.signals = Mock()
+        trace = Mock()
+        with patch.object(runtime.ros, "is_shutdown", return_value=False), \
+                patch.object(runtime.time, "monotonic", return_value=1.):
+            output._publish_loop(trace)
+        self.assertEqual(trace.handle.call_count, 3)
+        output.signals.publish.assert_called_once()
+        self.assertEqual(json.loads(output.signals.publish.call_args.args[0])["sequence"], 3)
+
+    def test_ads_wait_does_not_block_aubo_and_ads_failure_stops_runtime(self):
+        from line_ads import AsyncLineAds
+        from test_line_ads_async import Sender, await_condition
+        for fails in (False, True):
+            with self.subTest(fails=fails):
+                model, data, controller, config = scene()
+                targets = DecoupledOmegaTargets(config, controller)
+                sender = Sender()
+                if fails:
+                    sender.failure = RuntimeError("injected ADS timeout")
+                ads = AsyncLineAds({}, sender=sender, clock=lambda: 10.)
+                commands, closures, rows = [], [], []
+
+                class Adapter:
+                    last_physical_target = None
+                    last_feedback_received = None
+                    def freeze_mapping(self): pass
+                    def start(self, *args, **kwargs): pass
+                    def sync_feedback(self, *args, **kwargs):
+                        self.last_feedback_received = time.monotonic()
+                        return True
+                    def publish_target(self, values):
+                        commands.append(values.copy())
+                        # AUBO publication is reached while the SDK write waits.
+                        if not sender.entered.wait(1):
+                            raise AssertionError("ADS writer did not start")
+                        if len(commands) == 1 and fails:
+                            sender.release.set()
+                            await_condition(lambda: ads.error is not None)
+                    def close(self, **kwargs):
+                        closures.append(kwargs)
+                        sender.release.set()
+
+                class Worker:
+                    error = None
+                    def __init__(self, *args): pass
+                    def __enter__(self): return self
+                    def __exit__(self, *args): pass
+                    def latest(self):
+                        now = time.perf_counter()
+                        return Omega7Sample(now, 0, np.zeros(3), np.eye(3), .02,
+                                            False, 500, True), now, 500, [0]*16
+
+                class Output:
+                    events = []
+                    def __init__(self, **kwargs): pass
+                    def capture(self, *args): pass
+                    def record(self, row): rows.append(row)
+                    def close(self): pass
+
+                try:
+                    with patch.object(runtime, "create_line_ads", return_value=ads), \
+                            patch.object(targets, "update", return_value=True), \
+                            patch.object(runtime, "SceneOutput", Output), \
+                            patch.object(runtime.ros, "logerr"), \
+                            patch.object(runtime.ros, "is_shutdown",
+                                         side_effect=lambda: len(commands) >= 3):
+                        if fails:
+                            with self.assertRaisesRegex(RuntimeError, "injected ADS timeout"):
+                                runtime.run_hardware_loop(model, data, controller, targets,
+                                    config, None, Adapter(), worker_factory=Worker)
+                        else:
+                            runtime.run_hardware_loop(model, data, controller, targets,
+                                config, None, Adapter(), worker_factory=Worker)
+                    self.assertEqual(len(commands), 1 if fails else 3)
+                    self.assertEqual(len(sender.values), 1)  # Pending dropped on stop.
+                    self.assertTrue(sender.closed)
+                    self.assertFalse(ads.thread.is_alive())
+                    self.assertEqual(bool(closures[0].get("fault_reason")), fails)
+                    self.assertIn("aubo_publish_ms", rows[0])
+                finally:
+                    ads.stop()
+                    sender.release.set()
+                    ads.close()
+
     def test_virtual_increment_does_not_accumulate_velocity_lead(self):
         model, data, controller, _ = scene()
         controller.position_gain = 0
@@ -98,7 +192,7 @@ class HardwareRuntimeTest(unittest.TestCase):
             last_physical_target = None
             last_feedback_received = None
             def freeze_mapping(self): pass
-            def start(self, *args): pass
+            def start(self, *args, **kwargs): pass
             def sync_feedback(self, *args, **kwargs):
                 self.last_feedback_received = time.monotonic()
                 data.qpos[controller.qpos_addresses[:6]] = origin[:6]
@@ -260,7 +354,7 @@ class HardwareRuntimeTest(unittest.TestCase):
             last_feedback_received = None
             closed = False
             def freeze_mapping(self): pass
-            def start(self, *args): pass
+            def start(self, *args, **kwargs): pass
             def sync_feedback(self, *args, **kwargs):
                 self.last_feedback_received = time.monotonic()
                 return True
@@ -325,7 +419,7 @@ class HardwareRuntimeTest(unittest.TestCase):
             last_physical_target = None
             last_feedback_received = None
             def freeze_mapping(self): pass
-            def start(self, *args): pass
+            def start(self, *args, **kwargs): pass
             def sync_feedback(self, *args, **kwargs):
                 self.last_feedback_received = time.monotonic()
                 # Idle measured noise must never become a new arm hold target.

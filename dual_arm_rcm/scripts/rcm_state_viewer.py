@@ -11,6 +11,7 @@ from mujoco import viewer
 import numpy as np
 import surgical_rcm_runtime as ros
 from std_msgs.msg import Float64MultiArray, String
+from line_ads_display import line_ads_text
 
 
 def main():
@@ -22,6 +23,18 @@ def main():
     ros.loginfo("RCM Viewer 模型已加载，正在打开独立显示窗口")
     count = model.nq + model.nu + model.nbody * 7 + 6
     latest = [None]
+    latest_ads = [None]
+
+    def receive_signals(message):
+        try:
+            row = json.loads(message.data)
+            if row.get("line_ads") is not None:
+                latest_ads[0] = row["line_ads"]
+        except (ValueError, TypeError, AttributeError):
+            pass
+
+    ros.Subscriber("/surgical_rcm/control_signals", String, receive_signals,
+                   queue_size=1, buff_size=1024 * 1024, tcp_nodelay=True)
 
     def receive(message):
         if len(message.data) == count:
@@ -71,6 +84,9 @@ def main():
                 if not centered:
                     handle.cam.lookat[:] = rcm
                     centered = True
+            labels, values = line_ads_text(latest_ads[0], time.monotonic())
+            handle.set_texts((mujoco.mjtFontScale.mjFONTSCALE_150,
+                              mujoco.mjtGridPos.mjGRID_TOPLEFT, labels, values))
             handle.sync()
             if begin - last_report >= 1.0:
                 intervals = np.asarray(periods)

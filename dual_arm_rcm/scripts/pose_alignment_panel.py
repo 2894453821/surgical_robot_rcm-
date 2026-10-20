@@ -35,7 +35,8 @@ class PoseAlignmentPanel:
     def __init__(self, config_path: Path, reference_path: Path,
                  joint_names, reference,
                  preflight_only=False, simulation_side="left",
-                 hardware_motion_enabled=False, pose_return_supported=True):
+                 hardware_motion_enabled=False, pose_return_supported=True,
+                 line_zero_callback=None):
         self.config_path = Path(config_path)
         self.reference_path = Path(reference_path)
         self.joint_names = tuple(joint_names)
@@ -51,6 +52,8 @@ class PoseAlignmentPanel:
         self.auto_return_requested = False
         self.auto_return_cancel_requested = False
         self.auto_return_active = False
+        self.hardware_fault = None
+        self.line_zero_callback = line_zero_callback
 
         config = json.loads(self.config_path.read_text(encoding="utf-8"))
         self.root = tk.Tk()
@@ -75,6 +78,9 @@ class PoseAlignmentPanel:
             for value in np.rad2deg(self.reference)]
         self.error_vars = [tk.StringVar(value="—") for _ in self.joint_names]
         self.status_var = tk.StringVar(value="等待真机关节反馈")
+        self.line_zero_status = tk.StringVar(
+            value="仅清除 line 发送指令，不重定义当前位置"
+            if line_zero_callback else "当前入口未启用 line ADS 清零")
         self.reference_button_text = tk.StringVar(value="显示 RCM 目标姿态")
         self.auto_return_button_text = tk.StringVar(
             value=("慢速自动回到 RCM 摆位" if self.pose_return_supported
@@ -177,7 +183,8 @@ class PoseAlignmentPanel:
         if not self.hardware_motion_enabled or not self.pose_return_supported:
             self.auto_return_button.state(["disabled"])
         confirm_text = "摆位正确，确认退出" if preflight_only else "摆位正确，进入 RCM"
-        ttk.Button(buttons, text=confirm_text, command=self._confirm).pack(side="right", padx=3)
+        self.confirm_button = ttk.Button(buttons, text=confirm_text, command=self._confirm)
+        self.confirm_button.pack(side="right", padx=3)
 
         ttk.Label(
             frame, textvariable=self.status_var, foreground="#125a9c",
@@ -189,7 +196,41 @@ class PoseAlignmentPanel:
                   "只有真机入口的“慢速自动回到 RCM 摆位”按钮会发送运动命令。"),
             foreground="#404040", style="Note.TLabel").grid(
                 row=11, column=0, columnspan=6, sticky="w", pady=(5, 0))
+        line_controls = ttk.Frame(frame)
+        line_controls.grid(row=12, column=0, columnspan=6, sticky="ew", pady=6)
+        self.line_zero_button = ttk.Button(
+            line_controls, text="启动前：line发送值置0",
+            command=self._clear_line_command)
+        self.line_zero_button.pack(side="left", padx=3)
+        ttk.Label(line_controls, textvariable=self.line_zero_status,
+                  style="Note.TLabel").pack(side="left", padx=8)
+        if self.line_zero_callback is None:
+            self.line_zero_button.state(["disabled"])
         frame.columnconfigure(4, weight=1)
+
+    def _clear_line_command(self):
+        if (getattr(self, "hardware_fault", None) or self.closed or self.confirm_requested or self.auto_return_active
+                or self.auto_return_requested or self.line_zero_callback is None):
+            self.line_zero_status.set("当前状态不允许清零：请在自动回位及主从启动前操作")
+            return
+        if not messagebox.askyesno(
+                "确认清除 line 发送值",
+                "将向当前配置的 PLC 直线轴发送值 0，并读回确认。\n"
+                "请先停止其他 ADS 发送程序及 PLC 跟随。\n"
+                "这不是当前位置置零；随后开启跟随可能使直线轴向坐标零运动。\n"
+                "是否继续？", parent=self.root, icon="warning"):
+            return
+        self.line_zero_button.state(["disabled"])
+        try:
+            # Synchronous, bounded ADS calls before motion only. No nested Tk
+            # pump: starting RCM or auto return cannot interleave with the write.
+            self.line_zero_callback()
+        except Exception as error:
+            self.line_zero_status.set(f"line 清零失败：{error}")
+        else:
+            self.line_zero_status.set("line发送值已清零（读回0）")
+        finally:
+            self.line_zero_button.state(["!disabled"])
 
     def _close(self):
         self.closed = True
@@ -205,6 +246,8 @@ class PoseAlignmentPanel:
             value.get() for value in self.reference_slider_vars])
 
     def _save_reference(self):
+        if self.hardware_fault:
+            return
         payload = {}
         if self.reference_path.exists():
             payload = json.loads(
@@ -226,6 +269,8 @@ class PoseAlignmentPanel:
             else "显示 RCM 目标姿态")
 
     def _request_auto_return(self):
+        if self.hardware_fault:
+            return
         if self.auto_return_active:
             self.auto_return_cancel_requested = True
             self.auto_return_button_text.set("正在停止自动回位…")
@@ -260,10 +305,20 @@ class PoseAlignmentPanel:
         self.auto_return_cancel_requested = False
         self.auto_return_button_text.set(
             "停止自动回位" if active else "慢速自动回到 RCM 摆位")
-        if self.hardware_motion_enabled and self.pose_return_supported:
+        if self.hardware_motion_enabled and self.pose_return_supported and not self.hardware_fault:
             self.auto_return_button.state(["!disabled"])
         if status:
             self.status_var.set(status)
+
+    def set_hardware_fault(self, reason):
+        self.hardware_fault = str(reason)
+        self.ready = self.confirm_requested = False
+        self.auto_return_active = self.auto_return_requested = False
+        self.auto_return_cancel_requested = False
+        self.auto_return_button_text.set("回位故障，请检查后重启")
+        for button in (self.auto_return_button, self.confirm_button, self.line_zero_button):
+            button.state(["disabled"])
+        self.status_var.set(f"已请求停止（非物理停止确认）｜{reason}｜请检查后重启")
 
     def set_auto_return_progress(self, maximum_error_rad, speed_rad_s):
         if self.auto_return_active:
@@ -293,6 +348,8 @@ class PoseAlignmentPanel:
             variable.set(f"{np.rad2deg(value):.2f}")
 
     def _save(self):
+        if self.hardware_fault:
+            return
         payload = {
             "joint_signs": [int(value.get()) for value in self.sign_vars],
             "joint_offsets_rad": np.deg2rad(
@@ -309,6 +366,8 @@ class PoseAlignmentPanel:
             messagebox.showerror("保存失败", str(error))
 
     def _confirm(self):
+        if self.hardware_fault:
+            return
         if self.auto_return_active:
             messagebox.showwarning(
                 "自动回位尚未结束", "请等待自动回位完成，或先点击停止自动回位。")
@@ -339,6 +398,8 @@ class PoseAlignmentPanel:
         return xyz, rpy_degrees_to_quaternion(rpy)
 
     def update_display(self, actual, mapped, error, axis_error_m, ready, stable_s):
+        if self.hardware_fault:
+            return
         self.ready = bool(ready)
         for index in range(len(self.joint_names)):
             self.actual_vars[index].set(f"{np.rad2deg(actual[index]):.2f}")

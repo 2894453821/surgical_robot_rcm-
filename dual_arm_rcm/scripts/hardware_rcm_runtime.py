@@ -13,6 +13,7 @@ import numpy as np
 import surgical_rcm_runtime as ros
 from std_msgs.msg import Float64MultiArray, String
 from sensor_msgs.msg import JointState
+from line_ads import create_line_ads
 
 # Protective software exit thresholds, not certified physical stop limits.
 FEEDBACK_MAX_AGE_S = 0.100
@@ -249,6 +250,7 @@ class SceneOutput:
             snapshot = self.latest
             if snapshot is not None:
                 self.publisher.publish(Float64MultiArray(data=snapshot.tolist()))
+            latest_serialized = None
             for _ in range(len(self.rows)):
                 if self.stop.is_set():
                     return
@@ -261,13 +263,19 @@ class SceneOutput:
                 if trace is not None:
                     trace.handle(logging.LogRecord("rcm_trace", logging.INFO, "", 0,
                                                    serialized, (), None))
-                self.signals.publish(serialized)
+                latest_serialized = serialized
+            # Viewer consumes only the latest state at 30 Hz. Preserve every
+            # row in the trace, but avoid publishing/reparsing a burst of old
+            # JSON rows after an observer delay.
+            if latest_serialized is not None:
+                self.signals.publish(latest_serialized)
             now = time.monotonic()
             if now - last_report >= 1.0:
                 if batch:
                     summary = {}
                     for key in ("period_ms", "feedback_ms", "mapping_ms", "mapping_cpu_ms",
-                                "solve_ms", "publish_ms", "work_ms", "input_age_ms",
+                                "solve_ms", "publish_ms", "aubo_publish_ms", "line_enqueue_ms",
+                                "work_ms", "input_age_ms",
                                 "target_backlog_mm", "tracking_error_mm", "rcm_error_mm"):
                         values = np.array([r[key] for r in batch if key in r])
                         if values.size:
@@ -279,6 +287,8 @@ class SceneOutput:
                         summary["control_hz"] = 1000 / summary["period_ms"]["mean"]
                     summary["omega_hz"] = batch[-1]["omega_hz"]
                     summary["omega_period"] = batch[-1]["omega_period"]
+                    summary["omega_diagnostics"] = batch[-1].get("omega_diagnostics")
+                    summary["line_ads_status"] = batch[-1].get("line_ads_status")
                     summary["missed_deadlines"] = sum(r["missed_deadlines"] for r in batch)
                     active_rows = [r for r in batch if r["active"]]
                     summary["active_cycles"] = len(active_rows)
@@ -432,9 +442,10 @@ class VirtualReferenceGovernor:
 
 def run_hardware_loop(model, data, controller, targets, config, sdk_root,
                       hardware_adapter, worker_factory=None, debug=False):
-    from omega7_teleop import SingleOmegaWorker, Omega7Error
+    from omega7_teleop import Omega7Error
+    from omega7_process import ProcessOmegaWorker
 
-    worker_factory = worker_factory or SingleOmegaWorker
+    worker_factory = worker_factory or ProcessOmegaWorker
     stationary_hold = StationaryTargetHold(config)
     control_rate_hz = float(config.get("hardware_control_rate_hz", 100.0))
     if not np.isfinite(control_rate_hz) or control_rate_hz <= 0:
@@ -469,12 +480,24 @@ def run_hardware_loop(model, data, controller, targets, config, sdk_root,
     cycle_timings = {}
     stage = "startup"
     stage_started = cycle_started = time.monotonic()
+    line_ads = create_line_ads(config)
     try:
+        # ADS connection/setup may block. Finish it before opening the master.
+        if line_ads is not None:
+            hardware_adapter.sync_feedback(model, data, controller, kinematic=True)
+            assert_hardware_health(controller, hardware_adapter.last_feedback_received)
+            line_ads.start(controller.read_q()[6])
         with worker_factory(config, sdk_root) as worker:
             try:
                 hardware_adapter.sync_feedback(model, data, controller, kinematic=True)
                 assert_hardware_health(controller, hardware_adapter.last_feedback_received)
-                hardware_adapter.start(model, data, controller)
+                def startup_poll():
+                    snapshot = worker.latest()
+                    if worker.error:
+                        raise Omega7Error(str(worker.error))
+                    if snapshot is None or time.perf_counter() - snapshot[0].timestamp_s > config["input_timeout_s"]:
+                        raise Omega7Error("启动期间主手样本超时，停止真机控制")
+                hardware_adapter.start(model, data, controller, startup_poll=startup_poll)
                 held_arm = controller.read_q()[:6].copy()
                 last_target = controller.read_q().copy()
                 reference_qpos = data.qpos.copy()
@@ -491,6 +514,8 @@ def run_hardware_loop(model, data, controller, targets, config, sdk_root,
                     cycle_started = time.monotonic()
                     cycle_timings = {}
                     stage, stage_started = "events", time.monotonic()
+                    if line_ads is not None:
+                        line_ads.check_health()
                     while output.events:
                         key = output.events.popleft()
                         if key == "quit":
@@ -512,8 +537,12 @@ def run_hardware_loop(model, data, controller, targets, config, sdk_root,
                     input_read_stamp = time.perf_counter()
                     if worker.error:
                         raise Omega7Error(str(worker.error))
-                    if snapshot is None or time.perf_counter() - snapshot[0].timestamp_s > config["input_timeout_s"]:
-                        raise Omega7Error("主手样本超时，停止真机控制")
+                    input_age_s = None if snapshot is None else input_read_stamp - snapshot[0].timestamp_s
+                    if input_age_s is None or input_age_s > config["input_timeout_s"]:
+                        raise Omega7Error(
+                            f"主手样本超时，停止真机控制：age_ms="
+                            f"{None if input_age_s is None else round(input_age_s*1000, 3)}，"
+                            f"limit_ms={config['input_timeout_s']*1000:g}")
                     if data.ncon or not np.isfinite(data.qpos).all():
                         raise RuntimeError("运动学状态无效或存在接触，停止真机控制")
                     measured_qpos = data.qpos.copy()
@@ -527,6 +556,8 @@ def run_hardware_loop(model, data, controller, targets, config, sdk_root,
                     stage, stage_started = "mapping", time.monotonic()
                     mapping_cpu_begin = time.thread_time()
                     active = targets.update(snapshot[0], *controller.current_tip_pose(), paused=paused)
+                    if line_ads is not None and not active:
+                        line_ads.release_clutch()
                     mapping_cpu_ms = 1000 * (time.thread_time() - mapping_cpu_begin)
                     mapping_ms = 1000 * (time.perf_counter() - mark)
                     cycle_timings["mapping_ms"] = mapping_ms
@@ -636,11 +667,29 @@ def run_hardware_loop(model, data, controller, targets, config, sdk_root,
                     assert_hardware_health(controller, hardware_adapter.last_feedback_received)
                     mark = time.perf_counter()
                     stage, stage_started = "publish", time.monotonic()
+                    line_command_sequence = None
+                    if line_ads is not None:
+                        if active:
+                            if not was_active:
+                                # First engaged target defines zero displacement,
+                                # preserving the last PLC target exactly.
+                                line_ads.begin_clutch(q_target[6])
+                            line_command_sequence = line_ads.publish(q_target[6])
+                        else:
+                            # Also covers a solver failure after clutch mapping.
+                            line_ads.release_clutch()
+                        assert_hardware_health(controller, hardware_adapter.last_feedback_received)
+                        line_ads.check_health()
+                    aubo_publish_start = time.perf_counter()
+                    line_enqueue_ms = 1000 * (aubo_publish_start - mark)
                     hardware_adapter.publish_target(q_target[:6])
                     publish_end_stamp = time.perf_counter()
+                    aubo_publish_ms = 1000 * (publish_end_stamp - aubo_publish_start)
                     publish_start_stamp = mark
                     publish_ms = 1000 * (publish_end_stamp - publish_start_stamp)
                     cycle_timings["publish_ms"] = publish_ms
+                    cycle_timings["line_enqueue_ms"] = line_enqueue_ms
+                    cycle_timings["aubo_publish_ms"] = aubo_publish_ms
                     stage, stage_started = "observation", time.monotonic()
                     was_active = active
                     if begin >= next_scene:
@@ -662,6 +711,7 @@ def run_hardware_loop(model, data, controller, targets, config, sdk_root,
                         input_read_stamp=input_read_stamp,
                         omega_hz=snapshot[2], input_age_ms=1000 * (input_read_stamp - snapshot[0].timestamp_s),
                         omega_period=getattr(worker, "timing", {}),
+                        omega_diagnostics=(worker.diagnostics() if hasattr(worker, "diagnostics") else None),
                         measured_position=snapshot[0].position_m.tolist(),
                         measured_rotation=snapshot[0].rotation_matrix.tolist(),
                         mapped_target=targets.requested_position.tolist(),
@@ -709,6 +759,10 @@ def run_hardware_loop(model, data, controller, targets, config, sdk_root,
                         actual_joints=controller.read_q()[:6].tolist(),
                         virtual_model_joints=controller.read_q()[6:].tolist(),
                         virtual_joint_target=q_target[6:].tolist(),
+                        line_ads=(line_ads.last_write if line_ads is not None else None),
+                        line_ads_status=(line_ads.diagnostics() if line_ads is not None else None),
+                        line_command_sequence=line_command_sequence,
+                        line_enqueue_ms=line_enqueue_ms, aubo_publish_ms=aubo_publish_ms,
                         reference_step_m=controller.maximum_reference_step_m,
                         feedback_sequence=getattr(hardware_adapter, "_last_applied_feedback_sequence", None),
                         active=bool(active), feedback_updated=feedback_updated, feedback_ms=feedback_ms,
@@ -735,23 +789,44 @@ def run_hardware_loop(model, data, controller, targets, config, sdk_root,
                     if diagnostic is not None:
                         failure_context["feedback"] = diagnostic()
                     failure_context["driver_timing_latest"] = getattr(output, "driver_timing", None)
+                    failure_context["omega"] = worker.diagnostics() if hasattr(worker, "diagnostics") else None
+                    failure_context["line_ads"] = line_ads.diagnostics() if line_ads is not None else None
                 except Exception as diagnostic_error:
                     failure_context["diagnostic_error"] = str(diagnostic_error)
                 # Ask the driver to stop BEFORE waiting for the OMEGA worker's
                 # SDK cleanup/join. Its independent watchdog remains enabled.
+                if line_ads is not None:
+                    line_ads.stop()
                 hardware_adapter.close(fault_reason=failure)
                 adapter_closed = True
                 raise
+            finally:
+                # Discard pending line work before OMEGA SDK cleanup/join,
+                # including normal viewer quit and ROS shutdown.
+                if line_ads is not None:
+                    line_ads.stop()
+                if not adapter_closed:
+                    hardware_adapter.close()
+                    adapter_closed = True
     except Exception as exc:
         failure = str(exc)
         raise
     finally:
+        if line_ads is not None:
+            line_ads.stop()
         if not adapter_closed:
             if failure is not None:
                 hardware_adapter.close(fault_reason=failure)
             else:
                 hardware_adapter.close()
         output.close()
+        if line_ads is not None:
+            try:
+                line_ads.close()
+            except Exception as close_error:
+                ros.logerr("line ADS退出未确认：%s", close_error)
+                if failure is None:
+                    raise
         if failure is not None:
             ros.logerr("RCM 控制已退出并请求关闭 Servo（非物理停止确认）：%s；诊断=%s",
                          failure, json.dumps(failure_context, ensure_ascii=False, default=str))
